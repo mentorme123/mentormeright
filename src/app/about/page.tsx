@@ -215,6 +215,7 @@ export default function AboutPage() {
 
             <Link href="/blogs" onClick={() => closeMenu()}>Blogs</Link>
             <Link href="/contact" onClick={() => closeMenu()}>Contact Us</Link>
+            <Link href="/login" onClick={() => closeMenu()} style={{marginLeft:6,fontWeight:700}}>Login / Register</Link>
           </nav>
         </div>
       </header>

@@ -72,6 +72,7 @@ export function Navbar() {
   const mobileLinks = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
+    { href: "/products", label: "Products" },
     { href: "/ai-learning-hub", label: "AI Learning Hub" },
     { href: "/skills-hub", label: "21st Century Skills Hub" },
     { href: "/career-library", label: "Career Roadmaps", isAccordion: true },

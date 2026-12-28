@@ -101,6 +101,16 @@
     .footer a:hover {
       color: #ffc19b
     }
+    .nav-dd{position:relative;display:inline-block}
+    .nav-dd-trigger{background:transparent;border:0;color:white;font:inherit;font-weight:600;padding:0;cursor:pointer;display:flex;align-items:center;gap:4px;white-space:nowrap}
+    .nav-dd-trigger:hover{color:#ffc19b}
+    .nav-dd-menu{display:none;position:absolute;top:calc(100% + 16px);left:0;width:320px;max-height:70vh;overflow:auto;background:#fff;color:#1e3a52;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 18px 40px #00000018;padding:10px;z-index:40;white-space:normal}
+    .nav-dd-menu.open{display:block}
+    .dd-group-title{padding:8px 10px;font-size:13px;font-weight:800;color:#142c40}
+    .dd-link{display:block;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:500;color:#4b5f71}
+    .dd-link:hover{background:#f4f8fb;color:#17577a}
+    .dd-sub{padding:2px 0 6px 6px}
+    @media(max-width:700px){.nav-dd{width:100%}.nav-dd-menu{position:static;width:100%;max-height:none;box-shadow:none;border:0;border-left:2px solid #ffffff33;border-radius:0;background:transparent;padding:4px 0 4px 10px}.dd-group-title{color:#fff}.dd-link{color:#d8e6f0}.dd-link:hover{background:#ffffff12;color:#ffc19b}.nav-dd-trigger{width:100%;justify-content:space-between}}
 
     .navlinks .btn-primary {
       background: #df641b;
@@ -1014,9 +1024,71 @@
         <a href="/" target="_top">Home</a>
         <a href="/about" target="_top">About Us</a>
         <a href="/products" target="_top">Product</a>
-        <a href="/ai-learning-hub" target="_top">AI Learning Hub</a>
-        <a href="/skills-hub" target="_top">21st Century Skills Hub</a>
-        <a href="/career-library" target="_top">Career Roadmaps</a>
+        <div class="nav-dd">
+          <button type="button" class="nav-dd-trigger" data-dd="ai">AI Learning Hub <span aria-hidden="true">▾</span></button>
+          <div class="nav-dd-menu" data-dd-menu="ai">
+            <div class="dd-group-title">1. K-12 Students</div>
+            <div class="dd-sub">
+              <a class="dd-link" href="/programs/ai-foundations-k12" target="_top">AI Foundations for School Students</a>
+              <a class="dd-link" href="/programs/generative-ai-k12" target="_top">Generative AI &amp; Prompt Engineering for Students</a>
+              <a class="dd-link" href="/programs/robotics-fundamentals-k12" target="_top">AI + Robotics Explorer Program</a>
+            </div>
+            <div class="dd-group-title">2. College Students</div>
+            <div class="dd-sub">
+              <a class="dd-link" href="/programs/ai-career-accelerator" target="_top">AI Career Accelerator Program</a>
+              <a class="dd-link" href="/programs/ai-data-analytics" target="_top">AI &amp; Data Analytics Professional Program</a>
+              <a class="dd-link" href="/programs/ai-business-management" target="_top">AI for Business, Finance &amp; Management</a>
+            </div>
+            <div class="dd-group-title">3. Corporate Professionals</div>
+            <div class="dd-sub">
+              <a class="dd-link" href="/programs/generative-ai-workplace" target="_top">Generative AI for Workplace Productivity</a>
+              <a class="dd-link" href="/programs/ai-finance-accounting" target="_top">AI for Finance &amp; Accounting Professionals</a>
+              <a class="dd-link" href="/programs/ai-leadership" target="_top">AI Leadership &amp; Digital Transformation</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-dd">
+          <button type="button" class="nav-dd-trigger" data-dd="skills">21st Century Skills Hub <span aria-hidden="true">▾</span></button>
+          <div class="nav-dd-menu" data-dd-menu="skills">
+            <div class="dd-group-title">1. K-12 Students</div>
+            <div class="dd-sub">
+              <a class="dd-link" href="/programs/critical-thinking-k12" target="_top">Critical Thinking &amp; Problem Solving</a>
+              <a class="dd-link" href="/programs/public-speaking-k12" target="_top">Public Speaking</a>
+              <a class="dd-link" href="/programs/robotics-fundamentals-k12" target="_top">Robotics Fundamentals</a>
+            </div>
+            <div class="dd-group-title">2. College Students</div>
+            <div class="dd-sub">
+              <a class="dd-link" href="/programs/data-analytics-college" target="_top">Data Analytics</a>
+              <a class="dd-link" href="/programs/digital-marketing-college" target="_top">Digital Marketing</a>
+              <a class="dd-link" href="/programs/financial-modelling-college" target="_top">Financial Modelling</a>
+            </div>
+            <div class="dd-group-title">3. Corporate Professionals</div>
+            <div class="dd-sub">
+              <a class="dd-link" href="/programs/leadership-development-corporate" target="_top">Leadership Development</a>
+              <a class="dd-link" href="/programs/project-management-corporate" target="_top">Project Management</a>
+              <a class="dd-link" href="/programs/financial-analysis-corporate" target="_top">Financial Analysis</a>
+            </div>
+            <div class="dd-group-title">4. Entrepreneurship</div>
+            <div class="dd-sub"><a class="dd-link" href="/programs/entrepreneurship" target="_top">Free Entrepreneurship Material</a></div>
+          </div>
+        </div>
+        <div class="nav-dd">
+          <button type="button" class="nav-dd-trigger" data-dd="roadmaps">Career Roadmaps <span aria-hidden="true">▾</span></button>
+          <div class="nav-dd-menu" data-dd-menu="roadmaps">
+            <div class="dd-group-title">Career Roadmaps (250+)</div>
+            <div class="dd-sub">
+              <a class="dd-link" href="/career-library/engineering-technology" target="_top">1] Engineering &amp; Technology</a>
+              <a class="dd-link" href="/career-library/medicine-healthcare" target="_top">2] Medicine &amp; Healthcare</a>
+              <a class="dd-link" href="/career-library/commerce-finance-accounting" target="_top">3] Commerce, Finance &amp; Accounting</a>
+              <a class="dd-link" href="/career-library/management-business" target="_top">4] Management &amp; Business</a>
+              <a class="dd-link" href="/career-library/design-creative" target="_top">5] Design &amp; Creative</a>
+              <a class="dd-link" href="/career-library/law-governance" target="_top">6] Law &amp; Governance</a>
+              <a class="dd-link" href="/career-library/architecture-construction" target="_top">7] Architecture &amp; Construction</a>
+              <a class="dd-link" href="/career-library/science-research" target="_top">8] Science &amp; Research</a>
+              <a class="dd-link" href="/career-library/emerging-careers" target="_top">9] Emerging Careers</a>
+            </div>
+          </div>
+        </div>
         <a href="/blogs" target="_top">Blogs</a>
         <a href="/contact" target="_top">Contact Us</a>
       </nav>
@@ -1253,6 +1325,23 @@
           nav.classList.remove('open');
           toggle.setAttribute('aria-expanded', 'false');
         });
+    }
+    document.querySelectorAll('.nav-dd-trigger').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.preventDefault();
+        var key = btn.getAttribute('data-dd');
+        document.querySelectorAll('.nav-dd-menu').forEach(function(menu){
+          var match = menu.getAttribute('data-dd-menu') === key;
+          var shouldOpen = match && !menu.classList.contains('open');
+          menu.classList.toggle('open', shouldOpen);
+          if(!match) menu.classList.remove('open');
+        });
+      });
+    });
+    document.addEventListener('click', function(e){
+      if(!e.target.closest('.nav-dd')) {
+        document.querySelectorAll('.nav-dd-menu').forEach(function(m){ m.classList.remove('open'); });
+      }
       });
     }
   </script>

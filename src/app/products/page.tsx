@@ -17,8 +17,17 @@ const PRODUCTS_CSS = `
 .products-page .brand img{width:45px;height:45px;object-fit:contain}
 .products-page .brand-name{font-weight:800;font-size:25px;letter-spacing:-1px;line-height:1}
 .products-page .tagline{font-size:10px;white-space:nowrap}
-.products-page .navlinks{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:600}
+.products-page .navlinks{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:600}
 .products-page .navlinks a:hover,.products-page .footer a:hover,.products-page .navlinks a[aria-current="page"]{color:#ffc19b}
+.products-page .nav-dd{position:relative}
+.products-page .nav-dd-trigger{background:transparent;border:0;color:white;font:inherit;font-weight:600;padding:0;display:flex;align-items:center;gap:4px}
+.products-page .nav-dd-trigger:hover{color:#ffc19b}
+.products-page .nav-dd-menu{display:none;position:absolute;top:calc(100% + 16px);left:0;width:320px;max-height:70vh;overflow:auto;background:#fff;color:#1e3a52;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 18px 40px #00000018;padding:10px;z-index:40}
+.products-page .nav-dd-menu.open{display:block}
+.products-page .dd-group-title{padding:8px 10px;font-size:13px;font-weight:800;color:#142c40}
+.products-page .dd-link{display:block;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:500;color:#4b5f71}
+.products-page .dd-link:hover{background:#f4f8fb;color:#17577a}
+.products-page .dd-sub{padding:2px 0 6px 6px}
 .products-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:12px;font-weight:750;border:1px solid transparent;text-align:center;transition:transform .2s,filter .2s}
 .products-page .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
 .products-page .btn-primary{background:var(--orange);color:white}
@@ -92,6 +101,12 @@ const PRODUCTS_CSS = `
 .products-page .muted-note{font-size:12px;color:var(--muted);margin:12px 0 0}
 
 @media(max-width:850px){
+  .products-page .nav-dd{width:100%}
+  .products-page .nav-dd-trigger{width:100%;justify-content:space-between}
+  .products-page .nav-dd-menu{position:static;width:100%;max-height:none;box-shadow:none;border:0;border-left:2px solid #ffffff33;border-radius:0;background:transparent;padding:4px 0 4px 10px}
+  .products-page .dd-group-title{color:#fff}
+  .products-page .dd-link{color:#d8e6f0}
+  .products-page .dd-link:hover{background:#ffffff12;color:#ffc19b}
   .products-page .menu-toggle{display:block}
   .products-page .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--navy2);padding:20px 25px;flex-direction:column;align-items:flex-start}
   .products-page .navlinks.open{display:flex}
@@ -118,8 +133,11 @@ const PRODUCTS_CSS = `
 export default function ProductsPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [audienceFilter, setAudienceFilter] = useState<AudienceFilter>("all");
+  const [aiOpen, setAiOpen] = useState(false);
+  const [skillsOpen, setSkillsOpen] = useState(false);
+  const [roadmapsOpen, setRoadmapsOpen] = useState(false);
 
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => { setMenuOpen(false); setAiOpen(false); setSkillsOpen(false); setRoadmapsOpen(false); };
   const isVisible = (audiences: Array<"school" | "college">) =>
     audienceFilter === "all" || audiences.includes(audienceFilter);
 
@@ -148,30 +166,88 @@ export default function ProductsPage() {
             ☰
           </button>
           <nav className={`navlinks${menuOpen ? " open" : ""}`} id="navlinks">
-            <Link href="/" onClick={closeMenu}>
-              Home
-            </Link>
-            <Link href="/about" onClick={closeMenu}>
-              About Us
-            </Link>
-            <Link href="/products" aria-current="page" onClick={closeMenu}>
-              Product
-            </Link>
-            <Link href="/ai-learning-hub" onClick={closeMenu}>
-              AI Learning Hub
-            </Link>
-            <Link href="/skills-hub" onClick={closeMenu}>
-              21st Century Skills Hub
-            </Link>
-            <Link href="/career-library" onClick={closeMenu}>
-              Career Roadmaps
-            </Link>
-            <Link href="/blogs" onClick={closeMenu}>
-              Blogs
-            </Link>
-            <Link href="/contact" onClick={closeMenu}>
-              Contact Us
-            </Link>
+            <Link href="/" onClick={closeMenu}>Home</Link>
+            <Link href="/about" onClick={closeMenu}>About Us</Link>
+            <Link href="/products" aria-current="page" onClick={closeMenu}>Product</Link>
+
+            <div className="nav-dd">
+              <button type="button" className="nav-dd-trigger" aria-expanded={aiOpen} onClick={() => { setAiOpen(v=>!v); setSkillsOpen(false); setRoadmapsOpen(false); }}>
+                AI Learning Hub <span aria-hidden="true">▾</span>
+              </button>
+              <div className={`nav-dd-menu${aiOpen ? " open" : ""}`}>
+                <div className="dd-group-title">1. K-12 Students</div>
+                <div className="dd-sub">
+                  <Link href="/programs/ai-foundations-k12" className="dd-link" onClick={closeMenu}>AI Foundations for School Students</Link>
+                  <Link href="/programs/generative-ai-k12" className="dd-link" onClick={closeMenu}>Generative AI &amp; Prompt Engineering for Students</Link>
+                  <Link href="/programs/robotics-fundamentals-k12" className="dd-link" onClick={closeMenu}>AI + Robotics Explorer Program</Link>
+                </div>
+                <div className="dd-group-title">2. College Students</div>
+                <div className="dd-sub">
+                  <Link href="/programs/ai-career-accelerator" className="dd-link" onClick={closeMenu}>AI Career Accelerator Program</Link>
+                  <Link href="/programs/ai-data-analytics" className="dd-link" onClick={closeMenu}>AI &amp; Data Analytics Professional Program</Link>
+                  <Link href="/programs/ai-business-management" className="dd-link" onClick={closeMenu}>AI for Business, Finance &amp; Management</Link>
+                </div>
+                <div className="dd-group-title">3. Corporate Professionals</div>
+                <div className="dd-sub">
+                  <Link href="/programs/generative-ai-workplace" className="dd-link" onClick={closeMenu}>Generative AI for Workplace Productivity</Link>
+                  <Link href="/programs/ai-finance-accounting" className="dd-link" onClick={closeMenu}>AI for Finance &amp; Accounting Professionals</Link>
+                  <Link href="/programs/ai-leadership" className="dd-link" onClick={closeMenu}>AI Leadership &amp; Digital Transformation</Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="nav-dd">
+              <button type="button" className="nav-dd-trigger" aria-expanded={skillsOpen} onClick={() => { setSkillsOpen(v=>!v); setAiOpen(false); setRoadmapsOpen(false); }}>
+                21st Century Skills Hub <span aria-hidden="true">▾</span>
+              </button>
+              <div className={`nav-dd-menu${skillsOpen ? " open" : ""}`}>
+                <div className="dd-group-title">1. K-12 Students</div>
+                <div className="dd-sub">
+                  <Link href="/programs/critical-thinking-k12" className="dd-link" onClick={closeMenu}>Critical Thinking &amp; Problem Solving</Link>
+                  <Link href="/programs/public-speaking-k12" className="dd-link" onClick={closeMenu}>Public Speaking</Link>
+                  <Link href="/programs/robotics-fundamentals-k12" className="dd-link" onClick={closeMenu}>Robotics Fundamentals</Link>
+                </div>
+                <div className="dd-group-title">2. College Students</div>
+                <div className="dd-sub">
+                  <Link href="/programs/data-analytics-college" className="dd-link" onClick={closeMenu}>Data Analytics</Link>
+                  <Link href="/programs/digital-marketing-college" className="dd-link" onClick={closeMenu}>Digital Marketing</Link>
+                  <Link href="/programs/financial-modelling-college" className="dd-link" onClick={closeMenu}>Financial Modelling</Link>
+                </div>
+                <div className="dd-group-title">3. Corporate Professionals</div>
+                <div className="dd-sub">
+                  <Link href="/programs/leadership-development-corporate" className="dd-link" onClick={closeMenu}>Leadership Development</Link>
+                  <Link href="/programs/project-management-corporate" className="dd-link" onClick={closeMenu}>Project Management</Link>
+                  <Link href="/programs/financial-analysis-corporate" className="dd-link" onClick={closeMenu}>Financial Analysis</Link>
+                </div>
+                <div className="dd-group-title">4. Entrepreneurship</div>
+                <div className="dd-sub">
+                  <Link href="/programs/entrepreneurship" className="dd-link" onClick={closeMenu}>Free Entrepreneurship Material</Link>
+                </div>
+              </div>
+            </div>
+
+            <div className="nav-dd">
+              <button type="button" className="nav-dd-trigger" aria-expanded={roadmapsOpen} onClick={() => { setRoadmapsOpen(v=>!v); setAiOpen(false); setSkillsOpen(false); }}>
+                Career Roadmaps <span aria-hidden="true">▾</span>
+              </button>
+              <div className={`nav-dd-menu${roadmapsOpen ? " open" : ""}`}>
+                <div className="dd-group-title">Career Roadmaps (250+)</div>
+                <div className="dd-sub">
+                  <Link href="/career-library/engineering-technology" className="dd-link" onClick={closeMenu}>1] Engineering &amp; Technology</Link>
+                  <Link href="/career-library/medicine-healthcare" className="dd-link" onClick={closeMenu}>2] Medicine &amp; Healthcare</Link>
+                  <Link href="/career-library/commerce-finance-accounting" className="dd-link" onClick={closeMenu}>3] Commerce, Finance &amp; Accounting</Link>
+                  <Link href="/career-library/management-business" className="dd-link" onClick={closeMenu}>4] Management &amp; Business</Link>
+                  <Link href="/career-library/design-creative" className="dd-link" onClick={closeMenu}>5] Design &amp; Creative</Link>
+                  <Link href="/career-library/law-governance" className="dd-link" onClick={closeMenu}>6] Law &amp; Governance</Link>
+                  <Link href="/career-library/architecture-construction" className="dd-link" onClick={closeMenu}>7] Architecture &amp; Construction</Link>
+                  <Link href="/career-library/science-research" className="dd-link" onClick={closeMenu}>8] Science &amp; Research</Link>
+                  <Link href="/career-library/emerging-careers" className="dd-link" onClick={closeMenu}>9] Emerging Careers</Link>
+                </div>
+              </div>
+            </div>
+
+            <Link href="/blogs" onClick={closeMenu}>Blogs</Link>
+            <Link href="/contact" onClick={closeMenu}>Contact Us</Link>
           </nav>
         </div>
       </header>

@@ -151,11 +151,26 @@ export default function ProductsPage() {
             <Link href="/" onClick={closeMenu}>
               Home
             </Link>
+            <Link href="/about" onClick={closeMenu}>
+              About Us
+            </Link>
             <Link href="/products" aria-current="page" onClick={closeMenu}>
               Product
             </Link>
-            <Link href="/about" onClick={closeMenu}>
-              About Us
+            <Link href="/ai-learning-hub" onClick={closeMenu}>
+              AI Learning Hub
+            </Link>
+            <Link href="/skills-hub" onClick={closeMenu}>
+              21st Century Skills Hub
+            </Link>
+            <Link href="/career-library" onClick={closeMenu}>
+              Career Roadmaps
+            </Link>
+            <Link href="/blogs" onClick={closeMenu}>
+              Blogs
+            </Link>
+            <Link href="/contact" onClick={closeMenu}>
+              Contact Us
             </Link>
           </nav>
         </div>

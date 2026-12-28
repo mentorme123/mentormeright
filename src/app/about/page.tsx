@@ -129,8 +129,13 @@ export default function AboutPage() {
           </button>
           <nav id="navlinks" className={`navlinks${menuOpen ? " open" : ""}`} aria-label="Main navigation">
             <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
-            <Link href="/products" onClick={() => setMenuOpen(false)}>Products</Link>
             <Link href="/about" aria-current="page" onClick={() => setMenuOpen(false)}>About Us</Link>
+            <Link href="/products" onClick={() => setMenuOpen(false)}>Products</Link>
+            <Link href="/ai-learning-hub" onClick={() => setMenuOpen(false)}>AI Learning Hub</Link>
+            <Link href="/skills-hub" onClick={() => setMenuOpen(false)}>21st Century Skills Hub</Link>
+            <Link href="/career-library" onClick={() => setMenuOpen(false)}>Career Roadmaps</Link>
+            <Link href="/blogs" onClick={() => setMenuOpen(false)}>Blogs</Link>
+            <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
           </nav>
         </div>
       </header>

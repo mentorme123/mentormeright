@@ -102,6 +102,11 @@ export function Navbar() {
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
             </Link>
 
+            <Link href="/products" className="relative group py-2">
+              <span className="group-hover:text-brand-blue transition-colors duration-300">Products</span>
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
+            </Link>
+
             <div className="relative group ai-hub-dropdown">
               <button
                 onClick={() => setAiHubOpen((prev) => !prev)}

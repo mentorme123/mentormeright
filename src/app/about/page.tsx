@@ -1,112 +1,23 @@
-"use client";
+﻿"use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
-const ABOUT_CSS = `.about-page{--navy:#102b43;--navy-deep:#0b2238;--blue:#17577a;--orange:#e46a24;--ink:#152b43;--muted:#566675;--paper:#fffdfb;--soft:#eff5f9;--soft-teal:#eaf5f2;--border:#e1e7eb;--radius:17px;--max:1160px;margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}
-.about-page *{box-sizing:border-box}
-.about-page a{color:inherit;text-decoration:none}
-.about-page button{font:inherit;cursor:pointer}
-.about-page img{max-width:100%}
-.about-page .wrap{width:min(var(--max),calc(100% - 46px));margin:auto}
-.about-page .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.about-page .site-header{position:sticky;top:0;z-index:25;background:var(--navy-deep);color:#fff;box-shadow:0 4px 24px #0b22381a}
-.about-page .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.about-page .brand{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.about-page .brand img{width:45px;height:43px;object-fit:contain}
-.about-page .brand-title{font-size:24px;line-height:1;font-weight:830;letter-spacing:-.8px}
-.about-page .brand-sub{font-size:10px;line-height:1.3;letter-spacing:0}
-.about-page .navlinks{display:flex;align-items:center;gap:16px;font-size:13px;font-weight:650}
-.about-page .navlinks a:not(.btn):hover{color:#ffbb8d}
-.about-page .navlinks [aria-current="page"]{border-bottom:2px solid var(--orange);padding-bottom:5px}
-.about-page .nav-dd{position:relative}
-.about-page .nav-dd-trigger{background:transparent;border:0;color:white;font:inherit;font-weight:650;padding:0;display:flex;align-items:center;gap:4px;cursor:pointer}
-.about-page .nav-dd-trigger:hover{color:#ffbb8d}
-.about-page .nav-dd-menu{display:none;position:absolute;top:calc(100% + 16px);left:0;width:320px;max-height:70vh;overflow:auto;background:#fff;color:#1e3a52;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 18px 40px #00000018;padding:10px;z-index:40}
-.about-page .nav-dd-menu.open{display:block}
-.about-page .dd-group-title{padding:8px 10px;font-size:13px;font-weight:800;color:#142c40}
-.about-page .dd-link{display:block;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:500;color:#4b5f71}
-.about-page .dd-link:hover{background:#f4f8fb;color:#17577a}
-.about-page .dd-sub{padding:2px 0 6px 6px}
-.about-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:11px;border:1px solid transparent;padding:11px 18px;font-size:13px;font-weight:760;transition:transform .2s,background .2s}
-.about-page .btn:hover{transform:translateY(-2px)}
-.about-page .btn-primary{color:#fff;background:var(--orange)}
-.about-page .btn-outline{color:var(--navy);border-color:#b9c6d0;background:white}
-.about-page .btn-white{background:#fff;color:var(--navy)}
-.about-page .menu-toggle{display:none;color:white;border:0;background:transparent;font-size:27px;padding:6px}
-.about-page .breadcrumb{padding:16px 0 0;font-size:12px;color:#627381}
-.about-page .breadcrumb a:hover{color:var(--orange)}
-.about-page .breadcrumb span{margin:0 8px}
-.about-page .hero{background:linear-gradient(100deg,#fcfaf7,#edf3f6);overflow:hidden}
-.about-page .hero-grid{display:grid;grid-template-columns:47% 53%;align-items:center;min-height:305px}
-.about-page .hero-copy{position:relative;z-index:2;padding:28px 25px 40px 0}
-.about-page .eyebrow{font-size:12px;font-weight:850;letter-spacing:1.1px;color:var(--blue);text-transform:uppercase}
-.about-page .eyebrow:after{content:"";display:block;width:45px;height:3px;border-radius:4px;background:var(--orange);margin-top:6px}
-.about-page .hero h1{font-size:clamp(34px,4vw,55px);line-height:1.08;letter-spacing:-1.6px;margin:18px 0 14px}
-.about-page .hero p{max-width:475px;font-size:17px;line-height:1.5;margin:0}
-.about-page .hero-photo{height:305px;align-self:stretch;background:url('/about-image/about-1.jpeg') center center / cover no-repeat;mask-image:linear-gradient(90deg,transparent 0%,black 17%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,black 17%)}
-.about-page .section{padding:38px 0}
-.about-page .section-tight{padding:23px 0}
-.about-page .section h2{margin:5px 0 12px;font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.7px}
-.about-page .section p{margin:0;color:#435264}
-.about-page .intro{display:grid;grid-template-columns:1fr 1.12fr;gap:28px;align-items:stretch}
-.about-page .story{padding:6px 30px 8px 0;border-right:1px solid var(--border)}
-.about-page .mission{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:12px;background:var(--soft);border-radius:18px;padding:28px 30px}
-.about-page .mission-icon{font-size:59px;color:#18658c;text-align:center}
-.about-page .mission h3{font-size:25px;line-height:1.2;letter-spacing:-.5px;margin:10px 0}
-.about-page .mission p{font-size:14px}
-.about-page .approach-description{max-width:930px}
-.about-page .four-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
-.about-page .pillar{padding:24px 22px;min-height:190px;background:#edf5fa;border-radius:16px}
-.about-page .pillar:nth-child(even){background:#ecf6f2}
-.about-page .pillar .icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#12638c;background:#dbeaf5;font-size:27px;margin-bottom:12px}
-.about-page .pillar:nth-child(even) .icon{color:#087a69;background:#d8efe5}
-.about-page .pillar h3{font-size:23px;margin:0 0 5px;line-height:1.1}
-.about-page .pillar p{font-size:13.5px;line-height:1.45}
-.about-page .diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.about-page .diff{display:flex;gap:13px;align-items:flex-start;padding:13px 10px}
-.about-page .diff+.diff{border-left:1px solid #cad4db}
-.about-page .diff-icon{color:var(--orange);font-size:32px;line-height:1}
-.about-page .diff h3{font-size:17px;line-height:1.2;margin:0 0 6px}
-.about-page .diff p{font-size:13px;line-height:1.4}
-.about-page .impact{background:#eef5fa;border:1px solid #e6edf3;border-radius:18px;padding:23px 28px;display:grid;grid-template-columns:1.15fr .75fr .75fr;align-items:center;gap:12px}
-.about-page .impact h2{margin:5px 0 0;font-size:26px}
-.about-page .impact-value{border-left:1px solid #c4d1dc;text-align:center;padding:0 12px}
-.about-page .impact-value .symbol{color:#19658b;font-size:30px}
-.about-page .impact-value strong{font-size:31px;line-height:1;display:block}
-.about-page .impact-value span:last-child{font-size:13px}
-.about-page .leader-heading{margin-bottom:17px}
-.about-page .leaders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.about-page .leader{background:white;border:1px solid #d6dfe6;border-radius:17px;padding:22px;min-height:205px;display:flex;align-items:flex-start;gap:14px}
-.about-page .portrait{border-radius:50%;flex:none;width:69px;height:69px;background:linear-gradient(135deg,#d1e1ec,#afc8dc);color:#1d4363;display:grid;place-items:center;font-size:21px;font-weight:800;overflow:hidden}
-.about-page .portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.about-page .leader h3{font-size:19px;line-height:1.17;margin:2px 0 5px;letter-spacing:-.2px}
-.about-page .leader .role{font-size:12px;font-weight:800;color:#11715d;line-height:1.35;margin-bottom:10px}
-.about-page .leader p{color:#425467;font-size:12.5px;line-height:1.48}
-.about-page .leader-bottom{grid-column:span 1}
-.about-page .leader.large{grid-column:span 1}
-.about-page .portrait.placeholder{background:#eff2f5;color:#64798a;display:flex;flex-direction:column;gap:1px;font-size:32px}
-.about-page .portrait.placeholder small{font-size:8px;font-weight:700;line-height:1.1;text-align:center}
-.about-page .leader .more-btn{margin-top:10px;border:0;padding:0;background:transparent;color:#c1571d;font-weight:800;font-size:12px;text-decoration:underline}
-.about-page .bio-more{display:none;margin-top:8px;font-size:12.5px}
-.about-page .bio-more.open{display:block}
-.about-page .explore-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:16px}
-.about-page .explore-link{border-radius:11px;background:#eaf3f8;padding:16px 17px;display:flex;align-items:center;gap:13px;font-size:13px;font-weight:750;min-height:67px}
-.about-page .explore-link span:first-child{font-size:25px;color:#146789}
-.about-page .explore-link span:last-child{margin-left:auto}
-.about-page .explore-link:hover{background:#d9eaf3}
-.about-page .cta{background:linear-gradient(110deg,#142f4b,#082b49);border-radius:17px;color:#fff;padding:27px 36px;display:flex;align-items:center;justify-content:space-between;gap:20px;margin:17px auto 33px}
-.about-page .cta h2{margin:0 0 5px;font-size:27px;line-height:1.2}
-.about-page .cta p{margin:0;color:#dbe7ef;font-size:13px}
-.about-page .cta-actions{display:flex;gap:10px;flex-wrap:wrap}
-.about-page .footer{background:var(--navy-deep);color:#fff;padding:26px 0 30px}
-.about-page .footer-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
-.about-page .footer-links{display:flex;gap:17px;flex-wrap:wrap;font-size:12px}
-.about-page .footer-bottom{margin-top:20px;padding-top:13px;border-top:1px solid #ffffff35;display:flex;gap:25px;flex-wrap:wrap;font-size:12px;color:#d6e3eb}
-.about-page .footer a:hover{color:#ffc19a}
-@media(max-width:930px){.about-page .navlinks{gap:12px}.about-page .leaders{grid-template-columns:repeat(2,minmax(0,1fr))}.about-page .explore-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:770px){.about-page .nav-dd{width:100%}.about-page .nav-dd-trigger{width:100%;justify-content:space-between}.about-page .nav-dd-menu{position:static;width:100%;max-height:none;box-shadow:none;border:0;border-left:2px solid #ffffff33;border-radius:0;background:transparent;padding:4px 0 4px 10px}.about-page .dd-group-title{color:#fff}.about-page .dd-link{color:#d8e6f0}.about-page .dd-link:hover{background:#ffffff12;color:#ffc19b}.about-page .menu-toggle{display:block}.about-page .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy-deep);padding:16px 25px;flex-direction:column;align-items:flex-start;gap:16px}.about-page .navlinks.open{display:flex}.about-page .hero-grid{grid-template-columns:1fr}.about-page .hero-copy{padding:22px 0}.about-page .hero-photo{height:265px;mask-image:none;-webkit-mask-image:none}.about-page .intro,.about-page .impact{grid-template-columns:1fr}.about-page .story{border:0;padding:0}.about-page .four-grid{grid-template-columns:repeat(2,1fr)}.about-page .diff-grid{grid-template-columns:1fr}.about-page .diff+.diff{border-left:0;border-top:1px solid #cad4db}.about-page .impact-value{border-left:0;border-top:1px solid #c4d1dc;padding:14px}.about-page .cta{flex-direction:column;align-items:flex-start}}
-@media(max-width:530px){.about-page .wrap{width:calc(100% - 28px)}.about-page .brand-title{font-size:20px}.about-page .brand img{width:40px;height:40px}.about-page .hero h1{font-size:38px}.about-page .mission{grid-template-columns:1fr;padding:23px}.about-page .mission-icon{text-align:left}.about-page .four-grid,.about-page .leaders,.about-page .explore-grid{grid-template-columns:1fr}.about-page .leader{min-height:unset}.about-page .pillar{min-height:unset}.about-page .cta{padding:24px}.about-page .cta-actions .btn{width:100%}}
+const ABOUT_CSS = `.about-page{--navy:#092b4d;--navy-dark:#061e37;--ink:#102d4e;--blue:#1e6b9f;--orange:#f17619;--pale:#eef5fb;--mint:#eef8f6;--text:#36495d;--border:#dce5ed;--max:1200px;margin:0;background:#fff;color:var(--ink);font:15px/1.5 Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+.about-page *{box-sizing:border-box}.about-page a{color:inherit;text-decoration:none}.about-page img{max-width:100%;display:block}.about-page button{font:inherit}.about-page .container{width:min(var(--max),calc(100% - 52px));margin:auto}
+.about-page .site-header{position:sticky;top:0;z-index:30;background:var(--navy-dark);color:#fff;box-shadow:0 4px 18px #061e3720}.about-page .nav{min-height:72px;display:flex;align-items:center;gap:25px;justify-content:space-between}.about-page .brand{display:flex;gap:11px;align-items:center;flex-shrink:0}.about-page .brand img{width:43px;height:44px;object-fit:contain}.about-page .brand strong{font-size:24px;line-height:1.05;display:block;letter-spacing:-.8px}.about-page .brand small{font-size:10px;display:block}.about-page .nav-links{display:flex;align-items:center;gap:16px;font-size:13px;font-weight:650}.about-page .nav-links>a:not(.button):hover{color:#ffc8a6}.about-page .nav-links a[aria-current="page"]{border-bottom:3px solid var(--orange);padding-bottom:5px}.about-page .menu-btn{display:none;background:transparent;color:#fff;border:0;font-size:27px;cursor:pointer}.about-page .button{border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:750;padding:12px 18px;border:1px solid transparent;transition:transform .2s,background .2s;cursor:pointer}.about-page .button:hover{transform:translateY(-2px)}.about-page .button.orange{color:white;background:var(--orange)}.about-page .button.white{background:#fff;color:var(--navy)}.about-page .button.outline{border-color:#9db6cb;color:#fff;background:#ffffff0b}
+.about-page .nav-dd{position:relative}.about-page .nav-dd-trigger{background:transparent;border:0;color:white;font:inherit;font-weight:650;padding:0;display:flex;align-items:center;gap:4px;cursor:pointer}.about-page .nav-dd-trigger:hover{color:#ffbb8d}.about-page .nav-dd-menu{display:none;position:absolute;top:calc(100% + 16px);left:0;width:320px;max-height:70vh;overflow:auto;background:#fff;color:#1e3a52;border:1px solid #e5e7eb;border-radius:16px;box-shadow:0 18px 40px #00000018;padding:10px;z-index:40}.about-page .nav-dd-menu.open{display:block}.about-page .dd-group-title{padding:8px 10px;font-size:13px;font-weight:800;color:#142c40}.about-page .dd-link{display:block;padding:8px 10px;border-radius:10px;font-size:13px;font-weight:500;color:#4b5f71}.about-page .dd-link:hover{background:#f4f8fb;color:#17577a}.about-page .dd-sub{padding:2px 0 6px 6px}
+.about-page .hero{background:#f4f7fb;overflow:hidden}.about-page .hero-layout{display:grid;grid-template-columns:34% 66%;min-height:360px}.about-page .hero-copy{padding:53px 16px 45px 0;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2}.about-page .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.1px;color:#0e5683;font-weight:850}.about-page .eyebrow:after,.about-page .orange-rule{content:"";display:block;width:50px;height:4px;border-radius:10px;background:var(--orange);margin-top:7px}.about-page .hero h1{font-size:clamp(34px,3.8vw,53px);line-height:1.07;letter-spacing:-1.5px;margin:20px 0 16px}.about-page .hero h1 em{font-style:normal;color:#e76b13}.about-page .hero p{font-size:16px;line-height:1.53;max-width:390px;margin:0 0 22px;color:#34495d}.about-page .hero-photo{background-image:linear-gradient(90deg,#f4f7fb 0,transparent 16%),url('/assets/about-hero.jpg');background-size:cover;background-position:50% center;min-height:360px}.about-page .hero-strap{background:var(--navy);color:#eef6fc}.about-page .hero-strap .container{padding:11px 0;display:flex;align-items:center;justify-content:center;gap:18px;font-size:12px;letter-spacing:.3px;flex-wrap:wrap}.about-page .hero-strap b{color:#ffb37e}
+.about-page .section{padding:31px 0}.about-page .section-title{font-size:clamp(25px,2.8vw,33px);line-height:1.16;letter-spacing:-.7px;margin:7px 0 11px}.about-page .section-intro{font-size:14px;color:var(--text);margin:0}.about-page .two-cols{display:grid;grid-template-columns:1fr 1.05fr;gap:32px;align-items:stretch}.about-page .story{padding:10px 25px 9px 0;border-right:1px solid var(--border)}.about-page .story p,.about-page .mission p{color:var(--text);max-width:570px}.about-page .mission{background:var(--pale);padding:25px 30px;border-radius:17px;display:flex;gap:22px;align-items:center}.about-page .mission .mountain{width:90px;flex:none;color:#1c6e9d}.about-page .mission h3{font-size:24px;line-height:1.13;margin:8px 0 10px}.about-page .mission p{font-size:13px;margin:0}
+.about-page .journey{background:#fff}.about-page .journey-head{text-align:center;margin:0 auto 22px;max-width:800px}.about-page .journey-head h2{margin:0;font-size:26px}.about-page .journey-head .orange-rule{margin:10px auto 0}.about-page .journey-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.about-page .journey-card{position:relative;background:#edf4fb;border-radius:17px;padding:23px 20px;min-height:166px}.about-page .journey-card:nth-child(even){background:#eff8f7}.about-page .journey-card h3{font-size:22px;margin:5px 0 7px}.about-page .journey-card p{margin:0;font-size:13px;line-height:1.42;color:#34495d}.about-page .symbol{font-size:32px;line-height:1;color:#17649b;font-weight:800}.about-page .journey-card:nth-child(even) .symbol{color:#138472}
+.about-page .difference{background:linear-gradient(90deg,#f0f6fc,#f9fbfe);border-radius:17px;padding:22px 25px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;align-items:center}.about-page .diff-item{display:flex;gap:12px;align-items:center;padding:0 14px;border-right:1px solid #c4d3df}.about-page .diff-item:first-child{padding-left:0}.about-page .diff-item b{line-height:1.2;display:block;font-size:15px}.about-page .diff-item small{font-size:11.5px;color:var(--text);display:block;margin-top:6px}.about-page .diff-item .symbol{font-size:30px;color:var(--orange)}.about-page .impact-chip{background:var(--navy);color:white;padding:18px 22px;border-radius:13px;text-align:center;min-width:165px}.about-page .impact-chip span{display:block;text-transform:uppercase;font-size:11px;color:#ffc797;letter-spacing:.7px;font-weight:750}.about-page .impact-chip strong{font-size:27px;display:block}.about-page .impact-chip small{display:block;font-size:11px}
+.about-page .leaders-head{text-align:center;margin-bottom:20px}.about-page .leaders-head h2{margin:0 0 6px}.about-page .leaders-head .orange-rule{margin:10px auto 0}.about-page .leaders-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.about-page .leader-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 6px 20px #0b24410b}.about-page .leader-photo{height:175px;background:linear-gradient(135deg,#dce7f1,#f3f6f9);display:flex;align-items:center;justify-content:center;color:#587792;font-size:38px;font-weight:850;position:relative}.about-page .leader-photo img{width:100%;height:100%;object-fit:cover;object-position:center 30%}.about-page .leader-photo .photo-note{position:absolute;bottom:0;width:100%;background:#092b4db8;color:#fff;text-align:center;font-size:10px;padding:5px}.about-page .leader-body{padding:14px 12px 16px}.about-page .leader-body h3{font-size:17px;line-height:1.16;margin:0 0 5px}.about-page .leader-body .designation{font-size:12px;color:#b85720;font-weight:800;line-height:1.27;min-height:31px}.about-page .leader-body p{font-size:12px;line-height:1.47;color:var(--text);margin:10px 0 0}.about-page .leader-body button{font-size:12px;background:transparent;border:0;color:#d36420;text-decoration:underline;padding:8px 0 0;cursor:pointer;font-weight:800}.about-page .extra-bio[hidden]{display:none}
+.about-page .links-title{text-align:center;font-size:24px;margin:0 0 17px}.about-page .links-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.about-page .link-tile{background:#eaf3ff;border-radius:13px;padding:15px;display:flex;align-items:center;gap:12px;font-weight:800;font-size:13px;min-height:64px}.about-page .link-tile .symbol{font-size:24px}.about-page .link-tile i{margin-left:auto;font-style:normal}.about-page .link-tile:hover{background:#dbeaff}
+.about-page .cta{background:var(--navy);color:#fff;border-radius:20px;padding:30px 34px;margin:10px auto 31px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;overflow:hidden}.about-page .cta:after{content:"";position:absolute;right:-30px;bottom:-85px;width:230px;height:190px;border-radius:50%;border:24px solid #ffffff0e;pointer-events:none}.about-page .cta h2{margin:0 0 5px;font-size:29px}.about-page .cta h2 span{color:#ffa445}.about-page .cta p{margin:0;color:#d4e7f4;font-size:13px}.about-page .cta-actions{display:flex;gap:12px;position:relative;z-index:1;flex-wrap:wrap}.about-page .footer{background:var(--navy-dark);color:#fff;padding:25px 0}.about-page .foot-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.about-page .foot-links{display:flex;gap:20px;font-size:12px;flex-wrap:wrap}.about-page .foot-links a:hover{color:#ffc8a6}.about-page .foot-contact{font-size:12px;color:#d6e5ef;margin-top:10px}
+@media(max-width:1100px){.about-page .nav-links{gap:14px}.about-page .leaders-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.about-page .difference{grid-template-columns:repeat(3,1fr)}.about-page .impact-chip{grid-column:1/-1}.about-page .diff-item:nth-child(3){border:0}}
+@media(max-width:780px){.about-page .menu-btn{display:block}.about-page .nav-links{display:none;position:absolute;left:0;right:0;top:72px;background:var(--navy-dark);padding:20px 25px;flex-direction:column;align-items:flex-start}.about-page .nav-links.open{display:flex}.about-page .nav-dd{width:100%}.about-page .nav-dd-trigger{width:100%;justify-content:space-between}.about-page .nav-dd-menu{position:static;width:100%;max-height:none;box-shadow:none;border:0;border-left:2px solid #ffffff33;border-radius:0;background:transparent;padding:4px 0 4px 10px}.about-page .dd-group-title{color:#fff}.about-page .dd-link{color:#d8e6f0}.about-page .dd-link:hover{background:#ffffff12;color:#ffc19b}.about-page .hero-layout{grid-template-columns:1fr}.about-page .hero-copy{padding:28px 0 22px}.about-page .hero-photo{min-height:300px;background-image:url('/assets/about-hero.jpg');background-position:center}.about-page .two-cols{grid-template-columns:1fr}.about-page .story{border:0;padding:0}.about-page .journey-grid{grid-template-columns:repeat(2,1fr)}.about-page .difference{grid-template-columns:1fr}.about-page .diff-item{border-right:0;border-bottom:1px solid #d0dfe9;padding:12px 0}.about-page .impact-chip{grid-column:auto}.about-page .leaders-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-page .links-grid{grid-template-columns:repeat(2,1fr)}.about-page .cta{flex-direction:column;align-items:flex-start}}
+@media(max-width:480px){.about-page .container{width:calc(100% - 28px)}.about-page .hero h1{font-size:37px}.about-page .journey-grid,.about-page .leaders-grid,.about-page .links-grid{grid-template-columns:1fr}.about-page .leader-card{display:grid;grid-template-columns:36% 64%}.about-page .leader-photo{height:100%;min-height:185px}.about-page .leader-body{padding:13px}.about-page .mission{flex-direction:column;align-items:flex-start}.about-page .cta{padding:25px}.about-page .cta-actions,.about-page .cta .button{width:100%}}
 @media(prefers-reduced-motion:reduce){.about-page *{scroll-behavior:auto!important;transition:none!important}}`;
 
 export default function AboutPage() {
@@ -121,29 +32,16 @@ export default function AboutPage() {
     <div className="about-page">
       <style dangerouslySetInnerHTML={{ __html: ABOUT_CSS }} />
       <header className="site-header">
-        <div className="wrap nav">
+        <div className="container nav">
           <Link className="brand" href="/" aria-label="MentorMe home">
-            <img src="/assets/mentorme-white.png" alt="MentorMe symbol" />
-            <span>
-              <span className="brand-title">MentorMe</span>
-              <br />
-              <span className="brand-sub">Turning Passions into Professions</span>
-            </span>
+            <Image src="/assets/mentorme-white.png" alt="MentorMe symbol" width={43} height={44} />
+            <span><strong>MentorMe</strong><small>Turning Passions into Professions</small></span>
           </Link>
-          <button
-            className="menu-toggle"
-            type="button"
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            aria-controls="navlinks"
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            ☰
-          </button>
-          <nav id="navlinks" className={`navlinks${menuOpen ? " open" : ""}`} aria-label="Main navigation">
-            <Link href="/" onClick={() => closeMenu()}>Home</Link>
-            <Link href="/about" aria-current="page" onClick={() => closeMenu()}>About Us</Link>
-            <Link href="/products" onClick={() => closeMenu()}>Products</Link>
+          <button className="menu-btn" type="button" aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen((v) => !v)}>☰</button>
+          <nav id="site-nav" className={`nav-links${menuOpen ? " open" : ""}`} aria-label="Main navigation">
+            <Link href="/" onClick={closeMenu}>Home</Link>
+            <Link href="/about" aria-current="page" onClick={closeMenu}>About Us</Link>
+            <Link href="/products" onClick={closeMenu}>Products</Link>
 
             <div className="nav-dd">
               <button type="button" className="nav-dd-trigger" aria-expanded={aiOpen} onClick={() => { setAiOpen(v=>!v); setSkillsOpen(false); setRoadmapsOpen(false); }}>AI Learning Hub <span aria-hidden="true">▾</span></button>
@@ -213,233 +111,105 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <Link href="/blogs" onClick={() => closeMenu()}>Blogs</Link>
-            <Link href="/contact" onClick={() => closeMenu()}>Contact Us</Link>
-            <Link href="/login" onClick={() => closeMenu()} style={{marginLeft:6,fontWeight:700}}>Login / Register</Link>
+            <Link href="/blogs" onClick={closeMenu}>Blogs</Link>
+            <Link href="/contact" onClick={closeMenu}>Contact Us</Link>
+            <Link href="/login" onClick={closeMenu} style={{ marginLeft: 6, fontWeight: 700 }}>Login / Register</Link>
           </nav>
         </div>
       </header>
 
       <main>
         <section className="hero">
-          <div className="wrap">
-            <div className="breadcrumb">
-              <Link href="/">Home</Link>
-              <span>›</span>About Us
+          <div className="container hero-layout">
+            <div className="hero-copy">
+              <div className="eyebrow">About MentorMe</div>
+              <h1>Turning Passions <em>into Professions.</em></h1>
+              <p>Career intelligence, expert guidance and future-ready skills — helping every learner discover possibilities and build a meaningful future.</p>
+              <div><Link className="button orange" href="/products">Explore Our Programs <span aria-hidden="true">→</span></Link></div>
             </div>
-            <div className="hero-grid">
-              <div className="hero-copy">
-                <div className="eyebrow">About MentorMe</div>
-                <h1>Turning Passions<br />into Professions.</h1>
-                <p>Career intelligence, expert guidance and future-ready skills for every learner.</p>
-              </div>
-              <div role="img" aria-label="Students discussing career options with a mentor" className="hero-photo"></div>
-            </div>
+            <div className="hero-photo" role="img" aria-label="Mentor guiding students through a visual path from interests to future careers"></div>
           </div>
         </section>
+        <div className="hero-strap"><div className="container"><span>Self-discovery</span><b>→</b><span>Career exploration</span><b>→</b><span>Expert guidance</span><b>→</b><span>Employability</span></div></div>
 
-        <section className="wrap section intro">
+        <section className="container section two-cols">
           <div className="story">
             <div className="eyebrow">Our story</div>
-            <h2>Guidance for a<br />future that fits.</h2>
-            <p>MentorMe was founded in Hyderabad with a simple belief — every student can build a meaningful career when they have the right awareness, guidance and support at the right time.</p>
+            <h2 className="section-title">Guidance for a future that fits.</h2>
+            <p>MentorMe was founded in Hyderabad with a simple belief — every student can build a meaningful career when they have the right awareness, guidance and support at the right time. Today, we work with schools and colleges to help learners discover their strengths, explore careers and prepare for future opportunities.</p>
           </div>
           <div className="mission">
-            <div aria-hidden="true" className="mission-icon">⚑</div>
+            <svg className="mountain" viewBox="0 0 110 100" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 87 36 48l16 19L75 29l30 58M75 29V8m0 0h21l-7 9 7 9H75"/></svg>
             <div>
               <div className="eyebrow">Our mission</div>
-              <h3>From Self-Discovery<br />to Employability.</h3>
+              <h3>From Self-Discovery to Employability.</h3>
               <p>To support students at every stage of their journey — from understanding themselves to preparing for academic, career and real-world opportunities.</p>
             </div>
           </div>
         </section>
 
-        <section className="wrap section-tight">
-          <div className="eyebrow">Our approach</div>
-          <h2 style={{ fontSize: "29px", lineHeight: 1.2, letterSpacing: "-.7px", margin: "13px 0 8px" }}>A structured, science-informed career journey.</h2>
-          <p className="approach-description">We combine psychometric assessments, AI insights, expert counselling and personalised roadmaps to help students discover, choose and prepare for the right opportunities.</p>
-          <div className="four-grid">
-            <article className="pillar">
-              <div className="icon" aria-hidden="true">⌕</div>
-              <h3>Discover</h3>
-              <p>Understand interests, aptitude and personality through structured assessments.</p>
-            </article>
-            <article className="pillar">
-              <div className="icon" aria-hidden="true">◈</div>
-              <h3>Explore</h3>
-              <p>Explore suitable careers, courses and educational options.</p>
-            </article>
-            <article className="pillar">
-              <div className="icon" aria-hidden="true">♧</div>
-              <h3>Guide</h3>
-              <p>Get expert counselling and personalised recommendations based on your profile.</p>
-            </article>
-            <article className="pillar">
-              <div className="icon" aria-hidden="true">↗</div>
-              <h3>Prepare</h3>
-              <p>Build the right skills and readiness for college, placements and beyond.</p>
-            </article>
+        <section className="container section journey">
+          <div className="journey-head">
+            <h2>Our Approach: A Structured, Science-Informed Career Journey</h2>
+            <div className="orange-rule"></div>
+            <p className="section-intro">We combine structured assessments, AI insights, expert counselling and personalised roadmaps.</p>
+          </div>
+          <div className="journey-grid">
+            <article className="journey-card"><div className="symbol" aria-hidden="true">⌕</div><h3>Discover</h3><p>Understand interests, aptitude, personality and potential through structured assessments.</p></article>
+            <article className="journey-card"><div className="symbol" aria-hidden="true">◈</div><h3>Explore</h3><p>Explore suitable career paths, courses and educational opportunities.</p></article>
+            <article className="journey-card"><div className="symbol" aria-hidden="true">♣</div><h3>Guide</h3><p>Receive expert counselling and personalised recommendations based on your profile.</p></article>
+            <article className="journey-card"><div className="symbol" aria-hidden="true">↗</div><h3>Prepare</h3><p>Build future-ready skills and confidence for college, careers and placements.</p></article>
           </div>
         </section>
 
-        <section className="wrap section-tight">
-          <h2 style={{ fontSize: "28px", margin: "8px 0" }}>What sets MentorMe apart.</h2>
-          <div className="diff-grid">
-            <article className="diff">
-              <span className="diff-icon" aria-hidden="true">▤</span>
-              <div>
-                <h3>Assessments + Career Intelligence</h3>
-                <p>Structured assessments and personalised, data-informed career insights.</p>
-              </div>
-            </article>
-            <article className="diff">
-              <span className="diff-icon" aria-hidden="true">♧</span>
-              <div>
-                <h3>Expert Mentorship</h3>
-                <p>Guidance from experienced educators and industry professionals.</p>
-              </div>
-            </article>
-            <article className="diff">
-              <span className="diff-icon" aria-hidden="true">▱</span>
-              <div>
-                <h3>Skills &amp; Employability</h3>
-                <p>Practical, role-relevant training to enhance career and placement readiness.</p>
-              </div>
-            </article>
+        <section className="container section">
+          <div className="difference">
+            <div className="diff-item"><span className="symbol" aria-hidden="true">▤</span><div><b>Assessments + Career Intelligence</b><small>Personalised, data-informed career insights.</small></div></div>
+            <div className="diff-item"><span className="symbol" aria-hidden="true">♧</span><div><b>Expert Mentorship</b><small>Guidance from education and industry professionals.</small></div></div>
+            <div className="diff-item"><span className="symbol" aria-hidden="true">▒</span><div><b>Skills &amp; Employability</b><small>Practical, role-relevant skills and placement preparation.</small></div></div>
+            <div className="impact-chip"><span>Our impact</span><strong>40+</strong><small>Schools &amp; Colleges</small><strong>3 Years</strong><small>of operations</small></div>
           </div>
         </section>
 
-        <section className="wrap section-tight">
-          <div className="impact">
-            <div>
-              <div className="eyebrow">Our impact</div>
-              <h2>A growing community of<br />learners and partners.</h2>
-            </div>
-            <div className="impact-value">
-              <div className="symbol" aria-hidden="true">⌂</div>
-              <strong>40+</strong>
-              <span>Schools &amp; Colleges</span>
-            </div>
-            <div className="impact-value">
-              <div className="symbol" aria-hidden="true">▦</div>
-              <strong>3 Years</strong>
-              <span>of operations</span>
-            </div>
-          </div>
-        </section>
-
-        <section className="wrap section" id="leadership">
-          <div className="leader-heading">
+        <section className="container section" id="leadership">
+          <div className="leaders-head">
             <div className="eyebrow">Our leadership</div>
-            <h2>People behind the purpose.</h2>
-            <p>Founders and advisors bringing together experience in education, industry, leadership and technology.</p>
+            <h2 className="section-title">People Behind the Purpose</h2>
+            <p className="section-intro">Experience across education, consulting, leadership, technology and career development.</p>
+            <div className="orange-rule"></div>
           </div>
-          <div className="leaders">
-            <article className="leader">
-              <div className="portrait" aria-label="Portrait placeholder for Vijay Kiran Agastya">VK</div>
-              <div>
-                <h3>Vijay Kiran Agastya</h3>
-                <div className="role">Co-Founder &amp; Managing Director</div>
-                <p>Leads MentorMe’s vision and growth, helping create meaningful career opportunities for students. Former Vice President at a Big Four firm.</p>
-              </div>
-            </article>
-            <article className="leader">
-              <div className="portrait" aria-label="Portrait placeholder for Sirisha Kode">SK</div>
-              <div>
-                <h3>Sirisha Kode</h3>
-                <div className="role">Co-Founder &amp; Chief Operating Officer</div>
-                <p>Leads programme delivery and operations, focused on high-quality, student-centric experiences across schools and colleges.</p>
-              </div>
-            </article>
-            <article className="leader">
-              <div className="portrait" aria-label="Portrait placeholder for Santhi Vedula">SV</div>
-              <div>
-                <h3>Santhi Vedula</h3>
-                <div className="role">Advisor – Academic Leadership</div>
-                <p>Brings education and industry perspectives to shape MentorMe’s academic approach and learning programmes.</p>
-              </div>
-            </article>
-            <article className="leader">
-              <div className="portrait" aria-label="Portrait placeholder for Dr Sailaja">DS</div>
-              <div>
-                <h3>Dr Sailaja</h3>
-                <div className="role">Advisor · Corporate Learning &amp; Leadership Development</div>
-                <p>33 years of experience across industry, academia and government. Leadership coach, HR expert, speaker and facilitator.</p>
-                <button
-                  type="button"
-                  className="more-btn"
-                  aria-expanded={sailajaOpen}
-                  aria-controls="bio-sailaja"
-                  onClick={() => setSailajaOpen((v) => !v)}
-                >
-                  {sailajaOpen ? "Read Less" : "Read More"}
-                </button>
-                <p className={`bio-more${sailajaOpen ? " open" : ""}`} id="bio-sailaja">
-                  Dr Sailaja holds two PhDs, three master’s degrees and two postgraduate diplomas. Her experience spans learning and development, academic leadership, human resources and emerging applications of AI.
-                </p>
-              </div>
-            </article>
-            <article className="leader">
-              <div className="portrait placeholder" aria-label="Photo of Sasi Kumar Gantha coming soon">
-                <span aria-hidden="true">♙</span>
-                <small>PHOTO<br />COMING SOON</small>
-              </div>
-              <div>
-                <h3>Sasi Kumar Gantha</h3>
-                <div className="role">Advisor · Technology &amp; Digital Growth</div>
-                <p>24 years of experience in technology and digital marketing, advising global companies with particular expertise in education businesses.</p>
-              </div>
-            </article>
+          <div className="leaders-grid">
+            <article className="leader-card"><div className="leader-photo" aria-label="Portrait placeholder for Vijay Kiran Agastya">VK<div className="photo-note">Portrait to be added</div></div><div className="leader-body"><h3>Vijay Kiran Agastya</h3><div className="designation">Co-Founder &amp; Managing Director</div><p>Leads MentorMe’s vision and growth, with a focus on building meaningful career opportunities. Former finance vice president with Big Four experience.</p></div></article>
+            <article className="leader-card"><div className="leader-photo" aria-label="Portrait placeholder for Sirisha Kode">SK<div className="photo-note">Portrait to be added</div></div><div className="leader-body"><h3>Sirisha Kode</h3><div className="designation">Co-Founder &amp; COO</div><p>Leads high-quality, student-centred delivery and operations across schools, colleges and partner programmes.</p></div></article>
+            <article className="leader-card"><div className="leader-photo" aria-label="Portrait placeholder for Santhi Vedula">SV<div className="photo-note">Portrait to be added</div></div><div className="leader-body"><h3>Santhi Vedula</h3><div className="designation">Advisor – Academic Leadership</div><p>Brings academic and industry insights that help shape MentorMe’s approach to teaching and learning.</p></div></article>
+            <article className="leader-card"><div className="leader-photo"><Image src="/assets/dr-sailaja.jpg" alt="Dr Sailaja" fill sizes="(max-width: 480px) 36vw, (max-width: 780px) 45vw, 220px" style={{ objectFit: "cover", objectPosition: "center 30%" }} /></div><div className="leader-body"><h3>Dr Sailaja</h3><div className="designation">Advisor – Corporate Learning &amp; Leadership Development</div><p>33 years of experience across industry, academia and government, with expertise in leadership, HR and organisational development.</p><button type="button" className="bio-button" aria-expanded={sailajaOpen} aria-controls="sailaja-bio" onClick={() => setSailajaOpen((v) => !v)}>{sailajaOpen ? "Read Less" : "Read More"}</button><p className="extra-bio" id="sailaja-bio" hidden={!sailajaOpen}>Her qualifications include two PhDs, three master&apos;s degrees and two postgraduate diplomas. She is also a leadership coach, speaker and facilitator.</p></div></article>
+            <article className="leader-card"><div className="leader-photo" aria-label="Photo of Sasi Kumar Gantha coming soon">SG<div className="photo-note">Photo coming soon</div></div><div className="leader-body"><h3>Sasi Kumar Gantha</h3><div className="designation">Advisor – Technology &amp; Digital Growth</div><p>24 years in technology and digital marketing, advising global businesses with particular expertise in the education sector.</p></div></article>
           </div>
         </section>
 
-        <section className="wrap section-tight">
-          <div className="eyebrow">Explore more</div>
-          <h2 style={{ fontSize: "29px", margin: "11px 0" }}>More from MentorMe</h2>
-          <div className="explore-grid">
-            <a className="explore-link" href="https://www.mentormeright.com/"><span aria-hidden="true">▣</span>Career Library<span aria-hidden="true">→</span></a>
-            <a className="explore-link" href="https://www.mentormeright.com/"><span aria-hidden="true">▤</span>AI &amp; Skills<span aria-hidden="true">→</span></a>
-            <a className="explore-link" href="https://www.mentormeright.com/"><span aria-hidden="true">✈</span>Study Abroad<span aria-hidden="true">→</span></a>
-            <a className="explore-link" href="https://www.mentormeright.com/contact"><span aria-hidden="true">⌂</span>Institutional Programs<span aria-hidden="true">→</span></a>
+        <section className="container section">
+          <h2 className="links-title">Explore More from MentorMe</h2>
+          <div className="links-grid">
+            <Link className="link-tile" href="/career-library/engineering-technology"><span className="symbol" aria-hidden="true">▣</span>Career Library<i aria-hidden="true">→</i></Link>
+            <Link className="link-tile" href="/products"><span className="symbol" aria-hidden="true">▤</span>Assessments &amp; AI Skills<i aria-hidden="true">→</i></Link>
+            <Link className="link-tile" href="/products"><span className="symbol" aria-hidden="true">✈</span>Career Pathways<i aria-hidden="true">→</i></Link>
+            <Link className="link-tile" href="/contact"><span className="symbol" aria-hidden="true">⌂</span>Institutional Solutions<i aria-hidden="true">→</i></Link>
           </div>
         </section>
 
-        <section className="wrap cta">
-          <div>
-            <h2>Let’s build a clearer career path.</h2>
-            <p>Explore guidance for students or partner with us for your institution.</p>
-          </div>
-          <div className="cta-actions">
-            <Link className="btn btn-white" href="/products">Explore Programs →</Link>
-            <a className="btn btn-primary" href="https://wa.me/918188824440?text=I%20would%20like%20to%20discuss%20an%20institutional%20partnership%20with%20MentorMe.">Partner With MentorMe →</a>
-          </div>
+        <section className="container cta">
+          <div><h2>Let&apos;s Build a Clearer <span>Career Path.</span></h2><p>Explore our programmes for students or partner with us for your institution.</p></div>
+          <div className="cta-actions"><Link className="button white" href="/products">Explore Our Programs →</Link><a className="button orange" href="https://wa.me/918188824440?text=I%20would%20like%20to%20discuss%20partnering%20with%20MentorMe">Partner With Us →</a></div>
         </section>
       </main>
 
       <footer className="footer">
-        <div className="wrap">
-          <div className="footer-top">
-            <Link className="brand" href="/">
-              <img src="/assets/mentorme-white.png" alt="MentorMe logo" />
-              <span>
-                <span className="brand-title">MentorMe</span>
-                <br />
-                <span className="brand-sub">Turning Passions into Professions</span>
-              </span>
-            </Link>
-            <nav className="footer-links" aria-label="Footer navigation">
-              <Link href="/">Home</Link>
-              <Link href="/products">Products</Link>
-              <Link href="/about">About Us</Link>
-              <a href="https://www.mentormeright.com/contact">Contact</a>
-            </nav>
+        <div className="container">
+          <div className="foot-inner">
+            <Link className="brand" href="/"><Image src="/assets/mentorme-white.png" alt="MentorMe logo" width={43} height={44} /><span><strong>MentorMe</strong><small>Turning Passions into Professions</small></span></Link>
+            <nav className="foot-links" aria-label="Footer navigation"><Link href="/">Home</Link><Link href="/products">Products</Link><Link href="/about">About Us</Link><Link href="/contact">Contact</Link></nav>
           </div>
-          <div className="footer-bottom">
-            <span>Hyderabad, India</span>
-            <a href="tel:+918188824440">+91 81888 24440</a>
-            <a href="https://www.mentormeright.com/">www.mentormeright.com</a>
-            <span>© 2026 MentorMe</span>
-          </div>
+          <div className="foot-contact">Hyderabad, India &nbsp; | &nbsp; <a href="tel:+918188824440">+91 81888 24440</a> &nbsp; | &nbsp; <a href="https://www.mentormeright.com/">www.mentormeright.com</a></div>
         </div>
       </footer>
     </div>

@@ -92,9 +92,17 @@
     .navlinks {
       display: flex;
       align-items: center;
-      gap: clamp(16px, 2.2vw, 36px);
+      gap: clamp(10px, 1.4vw, 28px);
       font-size: 13px;
-      font-weight: 600
+      font-weight: 600;
+      flex-wrap: nowrap;
+      white-space: nowrap;
+    }
+    .navlinks > a,
+    .navlinks .nav-dd,
+    .navlinks .nav-dd-trigger {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .navlinks a:hover,
@@ -169,7 +177,7 @@
       margin-top: 16px
     }
 
-    @media(max-width:850px) {
+    @media(max-width:1260px) {
       .menu-toggle {
         display: block
       }
@@ -183,7 +191,9 @@
         background: #0e2338;
         padding: 20px 25px;
         flex-direction: column;
-        align-items: flex-start
+        align-items: flex-start;
+        gap: 16px;
+        white-space: normal;
       }
 
       .navlinks.open {

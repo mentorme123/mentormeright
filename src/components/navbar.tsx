@@ -84,14 +84,14 @@ export function Navbar() {
     <>
       <SiteSearch isOpen={isSearchOpen} onClose={closeSearch} />
       <nav className="w-full border-b border-brand-blue/10 bg-brand-blue/5 sticky top-0 z-50">
-        <div className="w-full max-w-[1700px] mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8 xl:px-12 gap-2">
-          <Link href="/" className="flex items-center gap-2 shrink-0">
+        <div className="w-full max-w-[1700px] mx-auto flex h-20 items-center px-3 sm:px-4 lg:px-6 xl:px-8 gap-3 xl:gap-4">
+          <Link href="/" className="flex items-center gap-2 shrink-0 mr-auto">
             <div className="relative h-12 w-36 lg:h-14 lg:w-44 shrink-0 flex items-center justify-center">
               <img src="/logo.png?v=7" alt="MentorMe Logo" className="max-w-full max-h-full object-contain" />
             </div>
           </Link>
 
-          <div className="hidden xl:flex flex-nowrap items-center gap-3 xl:gap-4 2xl:gap-5 text-[14px] font-bold text-slate-800 whitespace-nowrap">
+          <div className="hidden xl:flex flex-nowrap items-center gap-2 xl:gap-3 2xl:gap-4 text-[13px] 2xl:text-[14px] font-bold text-slate-800 whitespace-nowrap shrink-0">
             <Link href="/" className="relative group py-2 shrink-0">
               <span className="text-foreground group-hover:text-brand-blue transition-colors duration-300">Home</span>
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
@@ -360,7 +360,7 @@ export function Navbar() {
             </button>
           </div>
 
-          <div className="flex items-center gap-2 xl:gap-3 shrink-0">
+          <div className="flex items-center gap-2 xl:gap-3 shrink-0 ml-auto">
             <a href="/free-mini-assessment.html" className="hidden lg:block">
               <button className="bg-brand-orange text-white hover:bg-brand-orange/90 hover:scale-105 active:scale-95 font-bold px-6 py-3 rounded-xl shadow-lg shadow-brand-orange/20 transition-all duration-300 text-sm whitespace-nowrap">
                 Free Mini Psychometric Assessment

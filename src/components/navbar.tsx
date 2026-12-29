@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu, X, Search, User, LogOut } from "lucide-react";
@@ -91,18 +91,18 @@ export function Navbar() {
             </div>
           </Link>
 
-          <div className="hidden xl:flex items-center gap-3 xl:gap-5 text-[14px] font-bold text-slate-800 whitespace-nowrap shrink">
-            <Link href="/" className="relative group py-2">
+          <div className="hidden xl:flex items-center gap-3 xl:gap-5 text-[14px] font-bold text-slate-800 whitespace-nowrap">
+            <Link href="/" className="relative group py-2 shrink-0">
               <span className="text-foreground group-hover:text-brand-blue transition-colors duration-300">Home</span>
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
             </Link>
 
-            <Link href="/about" className="relative group py-2">
-              <span className="group-hover:text-brand-blue transition-colors duration-300">About Us</span>
+            <Link href="/about" className="relative group py-2 shrink-0">
+              <span className="group-hover:text-brand-blue transition-colors duration-300 whitespace-nowrap">About Us</span>
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
             </Link>
 
-            <Link href="/products" className="relative group py-2">
+            <Link href="/products" className="relative group py-2 shrink-0">
               <span className="group-hover:text-brand-blue transition-colors duration-300">Products</span>
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
             </Link>
@@ -110,7 +110,7 @@ export function Navbar() {
             <div className="relative group ai-hub-dropdown">
               <button
                 onClick={() => setAiHubOpen((prev) => !prev)}
-                className="relative flex items-center gap-1 py-2 group-hover:text-brand-blue transition-colors duration-300"
+                className="relative flex items-center gap-1 py-2 shrink-0 group-hover:text-brand-blue transition-colors duration-300"
               >
                 <span>AI Learning Hub</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
@@ -175,7 +175,7 @@ export function Navbar() {
             <div className="relative group skills-hub-dropdown">
               <button
                 onClick={() => setSkillsHubOpen((prev) => !prev)}
-                className="relative flex items-center gap-1 py-2 group-hover:text-brand-blue transition-colors duration-300"
+                className="relative flex items-center gap-1 py-2 shrink-0 group-hover:text-brand-blue transition-colors duration-300"
               >
                 <span>21st Century Skills Hub</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
@@ -258,7 +258,7 @@ export function Navbar() {
             <div className="relative group career-roadmaps-dropdown">
               <button
                 onClick={() => setCareerRoadmapsOpen((prev) => !prev)}
-                className="relative flex items-center gap-1 py-2 group-hover:text-brand-blue transition-colors duration-300"
+                className="relative flex items-center gap-1 py-2 shrink-0 group-hover:text-brand-blue transition-colors duration-300"
               >
                 <span>Career Roadmaps</span>
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />

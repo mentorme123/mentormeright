@@ -91,7 +91,7 @@ export function Navbar() {
             </div>
           </Link>
 
-          <div className="hidden xl:flex items-center gap-3 xl:gap-5 text-[14px] font-bold text-slate-800 whitespace-nowrap">
+          <div className="hidden xl:flex flex-nowrap items-center gap-3 xl:gap-4 2xl:gap-5 text-[14px] font-bold text-slate-800 whitespace-nowrap">
             <Link href="/" className="relative group py-2 shrink-0">
               <span className="text-foreground group-hover:text-brand-blue transition-colors duration-300">Home</span>
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
@@ -345,17 +345,17 @@ export function Navbar() {
               </div>
             </div>
 
-            <Link href="/blogs" className="relative group py-2">
+            <Link href="/blogs" className="relative group py-2 shrink-0">
               <span className="group-hover:text-brand-blue transition-colors duration-300">Blogs</span>
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
             </Link>
 
-            <Link href="/contact" className="relative group py-2">
+            <Link href="/contact" className="relative group py-2 shrink-0">
               <span className="group-hover:text-brand-blue transition-colors duration-300">Contact Us</span>
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-brand-blue transition-all duration-300 group-hover:w-full" />
             </Link>
 
-            <button onClick={openSearch} className="relative group py-2 flex items-center gap-1">
+            <button onClick={openSearch} className="relative group py-2 shrink-0 flex items-center gap-1">
               <Search size={18} className="text-slate-600 group-hover:text-brand-blue transition-colors duration-300" />
             </button>
           </div>

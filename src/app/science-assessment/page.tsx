@@ -28,12 +28,12 @@ const SCIENCE_CSS = `
 .science-page button{font:inherit;cursor:pointer}
 .science-page .container{width:min(1160px,calc(100% - 40px));margin-inline:auto}
 .science-page .site-header{background:var(--navy);color:white;position:sticky;top:0;z-index:40}
-.science-page .navbar{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:68px}
-.science-page .brand{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.science-page .navbar{display:flex;align-items:center;justify-content:flex-start;gap:24px;min-height:68px}
+.science-page .brand{display:flex;align-items:center;gap:9px;flex:0 0 auto;margin-right:0}
 .science-page .brand img{width:84px;height:auto;object-fit:contain}
 .science-page .brand-name{display:block;font-size:25px;line-height:1;font-weight:850;letter-spacing:-1px}
 .science-page .brand-line{display:block;font-size:9px;line-height:1.5;white-space:nowrap}
-.science-page .nav-links{display:flex;align-items:center;gap:21px;font-size:13px;font-weight:650}
+.science-page .nav-links{display:flex;align-items:center;gap:21px;font-size:13px;font-weight:650;margin-left:auto}
 .science-page .nav-links a:hover,.science-page .nav-links a:focus-visible{color:#ffd0ac}
 .science-page .nav-links [aria-current="page"]{border-bottom:3px solid var(--orange);padding-bottom:8px}
 .science-page .nav-contact{background:var(--orange);padding:9px 19px;border-radius:40px;color:white!important}

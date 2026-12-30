@@ -11,12 +11,12 @@ const CAREER_ASSESSMENT_CSS = `
 .career-assessment-page button{font:inherit;cursor:pointer}
 .career-assessment-page .container{width:min(1180px,calc(100% - 44px));margin-inline:auto}
 .career-assessment-page .site-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:50}
-.career-assessment-page .nav{display:flex;align-items:center;justify-content:space-between;min-height:66px;gap:24px}
-.career-assessment-page .brand{display:flex;align-items:center;gap:9px;flex-shrink:0;margin-right:auto}
+.career-assessment-page .nav{display:flex;align-items:center;justify-content:flex-start;min-height:66px;gap:24px}
+.career-assessment-page .brand{display:flex;align-items:center;gap:9px;flex-shrink:0;margin-right:0}
 .career-assessment-page .brand img{width:84px;height:auto;object-fit:contain}
 .career-assessment-page .brand-title{display:block;font-weight:800;font-size:25px;letter-spacing:-.9px;line-height:1.05}
 .career-assessment-page .brand-tagline{display:block;font-size:9px;white-space:nowrap}
-.career-assessment-page .nav-links{display:flex;align-items:center;gap:23px;font-size:13px;font-weight:600}
+.career-assessment-page .nav-links{display:flex;align-items:center;gap:23px;font-size:13px;font-weight:600;margin-left:auto}
 .career-assessment-page .nav-links a[aria-current="page"]{border-bottom:3px solid var(--orange);padding-bottom:7px}
 .career-assessment-page .nav-links a:hover{color:#ffd5b9}
 .career-assessment-page .nav-btn,.career-assessment-page .button.primary{background:linear-gradient(180deg,#ff8b13,#e85a06);color:#fff}

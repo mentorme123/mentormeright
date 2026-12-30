@@ -12,12 +12,12 @@ const PRODUCTS_CSS = `
 .products-page button{font:inherit;cursor:pointer}
 .products-page .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
 .products-page .site-header{background:var(--navy2);color:white;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #00000012}
-.products-page .nav{min-height:76px;display:flex;align-items:center;gap:30px;justify-content:space-between}
-.products-page .brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:auto}
+.products-page .nav{min-height:76px;display:flex;align-items:center;gap:28px;justify-content:flex-start}
+.products-page .brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:0;flex-shrink:0}
 .products-page .brand img{width:90px;height:auto;object-fit:contain}
 .products-page .brand-name{font-weight:800;font-size:25px;letter-spacing:-1px;line-height:1}
 .products-page .tagline{font-size:10px;white-space:nowrap}
-.products-page .navlinks{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:600}
+.products-page .navlinks{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:600;margin-left:auto}
 .products-page .navlinks a:hover,.products-page .footer a:hover,.products-page .navlinks a[aria-current="page"]{color:#ffc19b}
 .products-page .nav-dd{position:relative}
 .products-page .nav-dd-trigger{background:transparent;border:0;color:white;font:inherit;font-weight:600;padding:0;display:flex;align-items:center;gap:4px}

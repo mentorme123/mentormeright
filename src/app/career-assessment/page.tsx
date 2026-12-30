@@ -125,7 +125,7 @@ export default function CareerAssessmentPage() {
               <h1>Discover the best career paths in <span style={{ whiteSpace: "nowrap" }}>Commerce &amp;</span> Management</h1>
               <p>A structured career assessment to help undergraduate and postgraduate students explore career options, understand their strengths and plan their future.</p>
               <div className="hero-actions">
-                <a className="button primary" href="/career-intelligence.html">Take Assessment Now <span aria-hidden="true">→</span></a>
+                <a className="button primary" href="/payment?next=/career-intelligence.html&type=career_assessment">Take Assessment Now <span aria-hidden="true">→</span></a>
                 <a className="button secondary" href="#report-preview">◉ View Sample Report</a>
               </div>
             </div>
@@ -207,7 +207,7 @@ export default function CareerAssessmentPage() {
           <div className="container closing-inner">
             <h2>Make informed career choices for a brighter future</h2>
             <div className="buttons">
-              <a className="button primary" href="/career-intelligence.html">Take Assessment Now →</a>
+              <a className="button primary" href="/payment?next=/career-intelligence.html&type=career_assessment">Take Assessment Now →</a>
               <a className="button ghost" href="https://wa.me/918188824440?text=I%20want%20details%20of%20MentorMe%20Commerce%20and%20Management%20Assessment" target="_blank" rel="noopener noreferrer">◉ Talk to us on WhatsApp</a>
             </div>
           </div>

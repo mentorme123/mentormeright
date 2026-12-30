@@ -35,7 +35,8 @@ export default function PaymentPage() {
       const url = new URL(window.location.href);
       const type = url.searchParams.get('type') || 'career_report';
       setPaymentType(type as "career_report" | "career_assessment");
-      setNextUrl(url.searchParams.get('next') || '/career-assessment.html');
+      const next = url.searchParams.get('next') || '/career-assessment.html';
+      setNextUrl(next);
       setEmailParam(url.searchParams.get('email') || '');
       setNameParam(url.searchParams.get('name') || '');
       setClassParam(url.searchParams.get('class') || '');
@@ -77,8 +78,11 @@ export default function PaymentPage() {
                               userProfile?.role === 'institutional' ||
                               userProfile?.role === 'school';
 
+        const dest = next;
+        const qs = `email=${encodeURIComponent(user.email || '')}&name=${encodeURIComponent(userProfile?.name || user.user_metadata?.full_name || '')}&class=${encodeURIComponent(userProfile?.education_level || '')}&school=${encodeURIComponent(userProfile?.institution_name || '')}`;
+
         if (isFreeAccess) {
-          window.location.href = `/career-assessment.html?email=${encodeURIComponent(user.email || '')}&name=${encodeURIComponent(userProfile?.name || user.user_metadata?.full_name || '')}&class=${encodeURIComponent(userProfile?.education_level || '')}&school=${encodeURIComponent(userProfile?.institution_name || '')}`;
+          window.location.href = `${dest}?${qs}&paid=true&free=true`;
           return;
         }
 
@@ -87,15 +91,13 @@ export default function PaymentPage() {
           : userProfile?.has_paid_report;
 
         if (hasPaid) {
-          window.location.href = `/career-assessment.html?email=${encodeURIComponent(user.email || '')}&name=${encodeURIComponent(userProfile?.name || user.user_metadata?.full_name || '')}&class=${encodeURIComponent(userProfile?.education_level || '')}&school=${encodeURIComponent(userProfile?.institution_name || '')}`;
+          window.location.href = `${dest}?${qs}&paid=true`;
           return;
         }
       }
 
       setLoading(false);
-      if (!user) {
-        setShowPaymentModal(true);
-      }
+      setShowPaymentModal(true);
     }
     load();
   }, [supabase]);
@@ -106,12 +108,12 @@ export default function PaymentPage() {
     if (typeof window !== 'undefined' && (window as any).gtag) {
       (window as any).gtag('event', 'purchase', {
         transaction_id: `payment_${Date.now()}`,
-        value: paymentType === 'career_assessment' ? 1999 : 1999,
+        value: 1999,
         currency: 'INR',
         items: [{
           item_id: paymentType,
           item_name: paymentType === 'career_assessment' ? 'Career Intelligence Assessment' : 'Career Assessment And Detailed Career Report',
-          price: paymentType === 'career_assessment' ? 1999 : 1999,
+          price: 1999,
           quantity: 1
         }]
       });
@@ -167,7 +169,6 @@ export default function PaymentPage() {
     <>
       <NoIndex />
       <div className="flex flex-col lg:flex-row gap-0 h-[calc(100vh-80px)] lg:overflow-hidden">
-        {/* Mobile Header */}
         <div className="lg:hidden flex items-center justify-between bg-[#0a1628] px-4 py-3 shrink-0">
           <div className="flex items-center gap-2">
             <button
@@ -176,7 +177,7 @@ export default function PaymentPage() {
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
             </button>
-            <span className="text-white font-bold text-sm">{isAssessment ? 'Career Assessment Payment' : 'Career Assessment Payment'}</span>
+            <span className="text-white font-bold text-sm">Career Assessment Payment</span>
           </div>
           <Link href="/assessment">
             <Button variant="ghost" size="sm" className="bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full px-3 h-7 text-xs flex items-center gap-1.5">
@@ -185,15 +186,14 @@ export default function PaymentPage() {
           </Link>
         </div>
 
-        {/* Left Sidebar */}
-        <div className={`${sidebarOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-40 w-full sm:w-80 shrink-0 bg-slate-900 p-6 text-white overflow-y-auto transition-transform duration-300 lg:duration-0`}>
+        <div className={` lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-40 w-full sm:w-80 shrink-0 bg-slate-900 p-6 text-white overflow-y-auto transition-transform duration-300 lg:duration-0`}>
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
               <BookOpen size={24} className="text-white" />
             </div>
             <div>
               <h2 className="font-bold text-lg">Career Assessment</h2>
-              <p className="text-xs text-slate-400">Payment & Report</p>
+              <p className="text-xs text-slate-400">Payment &amp; Report</p>
             </div>
           </div>
           <div className="space-y-2">
@@ -205,40 +205,27 @@ export default function PaymentPage() {
                   : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-100"
                   }`}
               >
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${step.id === "payment" ? "bg-white/20" : "bg-slate-100"
-                  }`}>
-                  <span className={`text-sm font-bold ${step.id === "payment" ? "text-white" : "text-slate-600"}`}>
-                    {idx + 1}
-                  </span>
+                <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${step.id === "payment" ? "bg-white/20" : "bg-slate-100"}`}>
+                  <span className={`text-sm font-bold ${step.id === "payment" ? "text-white" : "text-slate-600"}`}>{idx + 1}</span>
                 </div>
                 <div>
                   <p className="text-sm font-bold leading-tight">{step.title}</p>
-                  <p className={`text-xs ${step.id === "payment" ? "text-blue-100" : "text-slate-500"} leading-tight`}>
-                    {step.desc}
-                  </p>
+                  <p className={`text-xs ${step.id === "payment" ? "text-blue-100" : "text-slate-500"} leading-tight`}>{step.desc}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Overlay for mobile sidebar */}
         {sidebarOpen && (
-          <div
-            className="lg:hidden fixed inset-0 bg-black/50 z-30"
-            onClick={() => setSidebarOpen(false)}
-          />
+          <div className="lg:hidden fixed inset-0 bg-black/50 z-30" onClick={() => setSidebarOpen(false)} />
         )}
 
-        {/* Right Content */}
         <div className="flex-1 flex flex-col bg-white overflow-hidden relative">
-          {/* Header */}
           <div className="h-14 bg-[#0a1628] border-b border-white/10 flex items-center justify-between px-4 sm:px-6 shrink-0 shadow-md z-10">
             <div className="flex items-center gap-3">
               <Shield className="text-brand-blue" size={20} />
-              <h1 className="text-white font-bold text-sm sm:text-base">
-                {paymentTitle}
-              </h1>
+              <h1 className="text-white font-bold text-sm sm:text-base">{paymentTitle}</h1>
             </div>
             <div className="hidden sm:flex items-center gap-4">
               <Link href="/career-library/engineering-technology">
@@ -249,7 +236,6 @@ export default function PaymentPage() {
             </div>
           </div>
 
-          {/* Payment Content */}
           <div className="flex-1 relative w-full bg-[#e5e7eb] overflow-y-auto">
             <div className="p-6 sm:p-10 flex items-center justify-center min-h-full">
               <div className="max-w-md w-full bg-white rounded-3xl p-8 shadow-2xl border border-slate-200 text-center space-y-6">
@@ -258,9 +244,7 @@ export default function PaymentPage() {
                 </div>
                 <div className="space-y-2">
                   <h2 className="text-2xl font-black text-slate-800">{paymentTitle}</h2>
-                  <p className="text-sm text-slate-500">
-                    {paymentDescription}
-                  </p>
+                  <p className="text-sm text-slate-500">{paymentDescription}</p>
                 </div>
                 <div className="bg-slate-50 rounded-2xl p-6 space-y-3">
                   <div className="flex items-center justify-between">
@@ -272,33 +256,15 @@ export default function PaymentPage() {
                   </div>
                   {isAssessment ? (
                     <ul className="text-left text-sm text-slate-600 space-y-2">
-                      <li className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-brand-orange rounded-full"></div>
-                        90-question career assessment
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-brand-orange rounded-full"></div>
-                        AI-powered analysis
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-brand-orange rounded-full"></div>
-                        Career recommendations
-                      </li>
+                      <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>90-question career assessment</li>
+                      <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>AI-powered analysis</li>
+                      <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>Career recommendations</li>
                     </ul>
                   ) : (
                     <ul className="text-left text-sm text-slate-600 space-y-2">
-                      <li className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-brand-orange rounded-full"></div>
-                        Comprehensive career assessment
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-brand-orange rounded-full"></div>
-                        AI-generated detailed report
-                      </li>
-                      <li className="flex items-center gap-2">
-                        <div className="w-2 h-2 bg-brand-orange rounded-full"></div>
-                        Career roadmap & skill plan
-                      </li>
+                      <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>Comprehensive career assessment</li>
+                      <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>AI-generated detailed report</li>
+                      <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>Career roadmap &amp; skill plan</li>
                     </ul>
                   )}
                 </div>
@@ -317,9 +283,7 @@ export default function PaymentPage() {
                   <PaymentIcon className="mr-2" size={18} />
                   {paymentButtonText}
                 </Button>
-                <p className="text-[10px] text-slate-400">
-                  Secure payment powered by Razorpay
-                </p>
+                <p className="text-[10px] text-slate-400">Secure payment powered by Razorpay</p>
               </div>
 
               <RazorpayScript />

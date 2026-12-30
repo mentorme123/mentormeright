@@ -1749,7 +1749,13 @@ function swTab(id,el){document.querySelectorAll('.adm-pane').forEach(t=>t.classL
 (function(){try{emailjs.init(CFG.EJS_PUBLIC_KEY);}catch(e){}})();
 window.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('img[alt="MentorMe"]').forEach(el=>el.src=LOGO_SRC);
-  if(window.location.search.includes('admin=1')) goTo('pg-adm-login');
+  const _qp = new URLSearchParams(window.location.search);
+  if(_qp.get('admin')==='1'){ goTo('pg-adm-login'); }
+  else if(_qp.get('paid')!=='true'){
+    const next = encodeURIComponent('/career-assessment.html');
+    const em=_qp.get('email')||''; const nm=_qp.get('name')||''; const cl=_qp.get('class')||''; const sc=_qp.get('school')||'';
+    window.location.replace('/payment?next='+next+'&type=career_assessment'+(em?'&email='+encodeURIComponent(em):'')+(nm?'&name='+encodeURIComponent(nm):'')+(cl?'&class='+encodeURIComponent(cl):'')+(sc?'&school='+encodeURIComponent(sc):''));
+  }
   const urlParams=new URLSearchParams(window.location.search);
   const emailParam=urlParams.get('email');
   const nameParam=urlParams.get('name');

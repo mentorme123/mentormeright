@@ -224,7 +224,7 @@ export default function CareerAssessmentK12Page() {
                 <div className="hero-actions">
                   <a
                     className="btn btn-primary"
-                    href="/career-assessment.html"
+                    href="/payment?next=/career-assessment.html&type=career_assessment"
                   >
                     Take Assessment Now →
                   </a>

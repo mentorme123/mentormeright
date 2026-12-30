@@ -339,7 +339,7 @@ export default function ProductsPage() {
                   🎯
                 </div>
                 <div>
-                  <h3>Career Assessment (K–12 / UG)</h3>
+                  <h3>Career Assessment for School Students  Grades 8 – 12</h3>
                 </div>
               </div>
               <p>

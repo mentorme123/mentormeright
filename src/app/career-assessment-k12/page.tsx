@@ -12,8 +12,8 @@ const CAREER_ASSESSMENT_K12_CSS = `
 .career-assessment-k12-page .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
 .career-assessment-k12-page .site-header{background:var(--navy2);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #00000012}
 .career-assessment-k12-page .nav{min-height:76px;display:flex;align-items:center;gap:30px;justify-content:space-between}
-.career-assessment-k12-page .brand{display:flex;align-items:center;gap:11px;min-width:190px}
-.career-assessment-k12-page .brand img{width:45px;height:45px;object-fit:contain}
+.career-assessment-k12-page .brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:auto}
+.career-assessment-k12-page .brand img{width:90px;height:auto;object-fit:contain}
 .career-assessment-k12-page .brand-name{font-weight:800;font-size:25px;letter-spacing:-1px;line-height:1}
 .career-assessment-k12-page .tagline{font-size:10px;white-space:nowrap}
 .career-assessment-k12-page .navlinks{display:flex;align-items:center;gap:27px;font-size:13px;font-weight:600}
@@ -130,7 +130,7 @@ const CAREER_ASSESSMENT_K12_CSS = `
   .career-assessment-k12-page .wrap{width:min(100% - 28px,1160px)}
   .career-assessment-k12-page .brand{min-width:auto}
   .career-assessment-k12-page .brand-name{font-size:21px}
-  .career-assessment-k12-page .brand img{width:36px;height:36px}
+  .career-assessment-k12-page .brand img{width:64px;height:auto}
   .career-assessment-k12-page .tagline{font-size:8px}
   .career-assessment-k12-page .nav{min-height:68px;gap:9px}
   .career-assessment-k12-page .navlinks{top:68px}

@@ -13,8 +13,8 @@ const PRODUCTS_CSS = `
 .products-page .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
 .products-page .site-header{background:var(--navy2);color:white;position:sticky;top:0;z-index:20;box-shadow:0 3px 18px #00000012}
 .products-page .nav{min-height:76px;display:flex;align-items:center;gap:30px;justify-content:space-between}
-.products-page .brand{display:flex;align-items:center;gap:11px;min-width:190px}
-.products-page .brand img{width:45px;height:45px;object-fit:contain}
+.products-page .brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:auto}
+.products-page .brand img{width:90px;height:auto;object-fit:contain}
 .products-page .brand-name{font-weight:800;font-size:25px;letter-spacing:-1px;line-height:1}
 .products-page .tagline{font-size:10px;white-space:nowrap}
 .products-page .navlinks{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:600}

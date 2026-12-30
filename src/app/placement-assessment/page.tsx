@@ -13,7 +13,7 @@ const PLACEMENT_CSS = `
 .placement-page .site-header{background:var(--navy);color:white;position:relative;z-index:20}
 .placement-page .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .placement-page .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.placement-page .brand img{height:40px;width:39px;object-fit:contain}
+.placement-page .brand img{height:auto;width:84px;object-fit:contain}
 .placement-page .brand-title{font-size:25px;font-weight:850;line-height:1;letter-spacing:-.8px}
 .placement-page .brand-sub{font-size:9px;line-height:1.7}
 .placement-page .links{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:650}

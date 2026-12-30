@@ -296,7 +296,7 @@ export function B2CPaymentModal({
               </div>
 
               <a
-                href="/view/Sample Career Report.pdf"
+                href="/MentorMe_Career_Report_Anonymised.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="block text-center text-sm text-white bg-brand-orange hover:bg-brand-orange/90 font-semibold px-4 py-3 rounded-xl transition-all"

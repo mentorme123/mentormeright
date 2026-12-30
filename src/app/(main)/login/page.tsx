@@ -74,18 +74,20 @@ export default function LoginPage() {
         "keerthana1801@gmail.com"
       ]);
 
-      if (redirect === '/payment') {
-        window.location.href = `/payment?email=${encodeURIComponent(data.user.email || '')}&name=${encodeURIComponent(profileName)}&class=${encodeURIComponent(profileClass)}&school=${encodeURIComponent(profileSchool)}`;
+      const detailQs = `email=${encodeURIComponent(data.user.email || '')}&name=${encodeURIComponent(profileName)}&class=${encodeURIComponent(profileClass)}&school=${encodeURIComponent(profileSchool)}`;
+      if (role === 'institutional') { window.location.href = '/dashboard/institution'; return; }
+      if (role === 'admin') { window.location.href = '/dashboard/admin'; return; }
+      if (role === 'counselor') { window.location.href = '/dashboard/counselor'; return; }
+
+      const rawRedirect = redirect || '/career-assessment.html';
+      // Route credential logins through payment gate; payment page auto-passes non-Google (credential) users.
+      if (rawRedirect.startsWith('/payment')) {
+        const sep = rawRedirect.includes('?') ? '&' : '?';
+        window.location.href = `${rawRedirect}${sep}${detailQs}`;
         return;
       }
-
-      let target = `${redirect || '/career-assessment.html'}?email=${encodeURIComponent(data.user.email || '')}&name=${encodeURIComponent(profileName)}&class=${encodeURIComponent(profileClass)}&school=${encodeURIComponent(profileSchool)}`;
-      if (role === 'institutional') target = '/dashboard/institution';
-      else if (role === 'admin') target = '/dashboard/admin';
-      else if (role === 'counselor') target = '/dashboard/counselor';
-       else if (FREE_CM_EMAILS.has(String(data.user.email || '').trim().toLowerCase()) || userProfile?.audience_type === 'CM') target = `/career-intelligence.html?email=${encodeURIComponent(data.user.email || '')}&name=${encodeURIComponent(profileName)}&class=${encodeURIComponent(profileClass)}&school=${encodeURIComponent(profileSchool)}`;
-
-      window.location.href = target;
+      const next = encodeURIComponent(rawRedirect);
+      window.location.href = `/payment?next=${next}&type=career_assessment&${detailQs}`;
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : "Login failed. Please check your credentials.";
       if (message.includes("Unexpected token '<'") || message.toLowerCase().includes("rate limit")) {

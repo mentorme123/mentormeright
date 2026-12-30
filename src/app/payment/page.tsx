@@ -94,6 +94,14 @@ export default function PaymentPage() {
           window.location.href = `${dest}?${qs}&paid=true`;
           return;
         }
+
+        // Credential (email/password) logins are not charged; Google/B2C users must pay.
+        const provider = (user as any)?.app_metadata?.provider || (user as any)?.user_metadata?.provider || '';
+        const isGoogleUser = provider === 'google' || (user as any)?.user_metadata?.iss === 'https://accounts.google.com';
+        if (!isGoogleUser) {
+          window.location.href = `${dest}?${qs}&paid=true&access=credential`;
+          return;
+        }
       }
 
       setLoading(false);
@@ -108,12 +116,12 @@ export default function PaymentPage() {
     if (typeof window !== 'undefined' && (window as any).gtag) {
       (window as any).gtag('event', 'purchase', {
         transaction_id: `payment_${Date.now()}`,
-        value: 1999,
+        value: 999,
         currency: 'INR',
         items: [{
           item_id: paymentType,
           item_name: paymentType === 'career_assessment' ? 'Career Intelligence Assessment' : 'Career Assessment And Detailed Career Report',
-          price: 1999,
+          price: 999,
           quantity: 1
         }]
       });
@@ -156,7 +164,7 @@ export default function PaymentPage() {
   }
 
   const isAssessment = paymentType === 'career_assessment';
-  const paymentAmount = isAssessment ? 1999 : 1999;
+  const paymentAmount = isAssessment ? 999 : 999;
   const paymentTitle = isAssessment ? 'Complete Your Assessment Payment' : 'Complete Your Payment';
   const paymentDescription = isAssessment
     ? 'Please complete the payment to access the career assessment.'

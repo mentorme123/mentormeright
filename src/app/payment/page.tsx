@@ -271,7 +271,13 @@ export default function PaymentPage() {
                       {paymentAmount}
                     </div>
                   </div>
-                  {isAssessment ? (
+                  {isCommerce ? (
+                    <ul className="text-left text-sm text-slate-600 space-y-2">
+                      <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>Commerce &amp; Management career assessment</li>
+                      <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>AI-powered analysis</li>
+                      <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>Personalized career recommendations</li>
+                    </ul>
+                  ) : isAssessment ? (
                     <ul className="text-left text-sm text-slate-600 space-y-2">
                       <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>90-question career assessment</li>
                       <li className="flex items-center gap-2"><div className="w-2 h-2 bg-brand-orange rounded-full"></div>AI-powered analysis</li>
@@ -311,11 +317,13 @@ export default function PaymentPage() {
                 onClose={() => setShowPaymentModal(false)}
                 onSuccess={handlePaymentSuccess}
                 itemType={paymentType}
-                itemName={isAssessment ? 'Career Intelligence Assessment' : 'Career Assessment And Detailed Career Report'}
+                itemName={isCommerce ? 'Commerce & Management Assessment' : (isAssessment ? 'Career Intelligence Assessment' : 'Career Assessment And Detailed Career Report')}
                 amount={paymentAmount}
-                description={isAssessment
-                  ? "90-question, 60-minute MentorMe Career Intelligence assessment."
-                  : "AI-generated comprehensive career report with personalized recommendations and skill development plans."
+                description={isCommerce
+                  ? "Commerce & Management career assessment with AI-powered analysis and personalized recommendations."
+                  : (isAssessment
+                    ? "90-question, 60-minute MentorMe Career Intelligence assessment."
+                    : "AI-generated comprehensive career report with personalized recommendations and skill development plans.")
                 }
                 email={user?.email || emailParam}
                 name={profile?.name || user?.user_metadata?.full_name || nameParam}

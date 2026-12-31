@@ -295,6 +295,7 @@ export function B2CPaymentModal({
                 </div>
               </div>
 
+              {!String(itemName||'').toLowerCase().includes('commerce') && (
               <a
                 href="/MentorMe_Career_Report_Anonymised.pdf"
                 target="_blank"
@@ -303,6 +304,7 @@ export function B2CPaymentModal({
               >
                 Review a Sample Report Before You Buy
               </a>
+              )}
 
               <Button
                 onClick={handlePayment}

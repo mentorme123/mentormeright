@@ -1,0 +1,13 @@
+﻿src/app/(main)/career-library/emerging-careers/[slug]/page.tsx(130,29): error TS2322: Type '{ children: Element; asChild: true; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & VariantProps<(props?: (ConfigVariants<{ variant: { default: string; outline: string; secondary: string; ghost: string; destructive: string; link: string; }; size: { ...; }; }> & ClassProp) | undefined) => string>'.
+  Property 'asChild' does not exist on type 'IntrinsicAttributes & ButtonProps & VariantProps<(props?: (ConfigVariants<{ variant: { default: string; outline: string; secondary: string; ghost: string; destructive: string; link: string; }; size: { ...; }; }> & ClassProp) | undefined) => string>'.
+src/app/(main)/register/actions.ts(26,5): error TS2353: Object literal may only specify known properties, and 'email' does not exist in type 'PageParams'.
+src/app/api/admin/mapped-report/route.ts(45,7): error TS2345: Argument of type 'never[]' is not assignable to parameter of type 'string'.
+src/app/api/bulk-import/route.ts(141,9): error TS2353: Object literal may only specify known properties, and 'email' does not exist in type 'PageParams'.
+src/app/api/register/route.ts(23,7): error TS2353: Object literal may only specify known properties, and 'email' does not exist in type 'PageParams'.
+src/app/dashboard/counselor/page.tsx(14,37): error TS2322: Type 'User' is not assignable to type '{ id: string; email: string; user_metadata?: { full_name?: string | undefined; } | undefined; }'.
+  Types of property 'email' are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+src/app/dashboard/institution/students/[id]/page.tsx(51,43): error TS2339: Property 'recommendedStream' does not exist on type '{}'.
+src/components/navbar-simple.tsx(4,22): error TS2459: Module '"@/components/site-search"' declares 'Search' locally, but it is not exported.
+src/lib/data/careers.ts(40,3): error TS2741: Property 'id' is missing in type '{ title: string; category: string; stream: string; description: string; salary_range: string; education_path: string; skills_required: string[]; growth_outlook: string; is_trending: false; riasec_codes: string[]; ... 9 more ...; career_tip: string; }' but required in type 'Career'.

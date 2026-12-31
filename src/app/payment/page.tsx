@@ -174,6 +174,7 @@ export default function PaymentPage() {
   const paymentItemName = isCommerce ? 'Commerce & Management Assessment' : 'Career Assessment (Grades 8–12)';
   const paymentButtonText = isCommerce ? 'Pay ₹999 to Continue' : 'Pay ₹1999 to Continue';
   const PaymentIcon = isAssessment ? ClipboardList : Crown;
+  const showAssessmentSteps = !isCommerce;
 
   return (
     <>
@@ -181,13 +182,15 @@ export default function PaymentPage() {
       <div className="flex flex-col lg:flex-row gap-0 h-[calc(100vh-80px)] lg:overflow-hidden">
         <div className="lg:hidden flex items-center justify-between bg-[#0a1628] px-4 py-3 shrink-0">
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 -ml-2 text-white hover:bg-white/10 rounded-lg transition-colors"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
-            </button>
-            <span className="text-white font-bold text-sm">Career Assessment Payment</span>
+            {showAssessmentSteps && (
+              <button
+                onClick={() => setSidebarOpen(!sidebarOpen)}
+                className="p-2 -ml-2 text-white hover:bg-white/10 rounded-lg transition-colors"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+              </button>
+            )}
+            <span className="text-white font-bold text-sm">{isCommerce ? 'Commerce Assessment Payment' : 'Career Assessment Payment'}</span>
           </div>
           <Link href="/assessment">
             <Button variant="ghost" size="sm" className="bg-white/10 hover:bg-white/20 text-white border border-white/20 rounded-full px-3 h-7 text-xs flex items-center gap-1.5">
@@ -196,39 +199,43 @@ export default function PaymentPage() {
           </Link>
         </div>
 
-        <div className={` lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-40 w-full sm:w-80 shrink-0 bg-slate-900 p-6 text-white overflow-y-auto transition-transform duration-300 lg:duration-0`}>
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
-              <BookOpen size={24} className="text-white" />
-            </div>
-            <div>
-              <h2 className="font-bold text-lg">Career Assessment</h2>
-              <p className="text-xs text-slate-400">Payment &amp; Report</p>
-            </div>
-          </div>
-          <div className="space-y-2">
-            {STEPS.map((step, idx) => (
-              <div
-                key={step.id}
-                className={`w-full flex items-center gap-3 px-4 py-4 rounded-xl text-left transition-all ${step.id === "payment"
-                  ? "bg-brand-blue text-white shadow-md"
-                  : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-100"
-                  }`}
-              >
-                <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${step.id === "payment" ? "bg-white/20" : "bg-slate-100"}`}>
-                  <span className={`text-sm font-bold ${step.id === "payment" ? "text-white" : "text-slate-600"}`}>{idx + 1}</span>
+        {showAssessmentSteps && (
+          <>
+            <div className={` lg:translate-x-0 fixed lg:static inset-y-0 left-0 z-40 w-full sm:w-80 shrink-0 bg-slate-900 p-6 text-white overflow-y-auto transition-transform duration-300 lg:duration-0`}>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center">
+                  <BookOpen size={24} className="text-white" />
                 </div>
                 <div>
-                  <p className="text-sm font-bold leading-tight">{step.title}</p>
-                  <p className={`text-xs ${step.id === "payment" ? "text-blue-100" : "text-slate-500"} leading-tight`}>{step.desc}</p>
+                  <h2 className="font-bold text-lg">Career Assessment</h2>
+                  <p className="text-xs text-slate-400">Payment &amp; Report</p>
                 </div>
               </div>
-            ))}
-          </div>
-        </div>
+              <div className="space-y-2">
+                {STEPS.map((step, idx) => (
+                  <div
+                    key={step.id}
+                    className={`w-full flex items-center gap-3 px-4 py-4 rounded-xl text-left transition-all ${step.id === "payment"
+                      ? "bg-brand-blue text-white shadow-md"
+                      : "bg-white text-slate-700 hover:bg-slate-50 border border-slate-100"
+                      }`}
+                  >
+                    <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${step.id === "payment" ? "bg-white/20" : "bg-slate-100"}`}>
+                      <span className={`text-sm font-bold ${step.id === "payment" ? "text-white" : "text-slate-600"}`}>{idx + 1}</span>
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold leading-tight">{step.title}</p>
+                      <p className={`text-xs ${step.id === "payment" ? "text-blue-100" : "text-slate-500"} leading-tight`}>{step.desc}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
 
-        {sidebarOpen && (
-          <div className="lg:hidden fixed inset-0 bg-black/50 z-30" onClick={() => setSidebarOpen(false)} />
+            {sidebarOpen && (
+              <div className="lg:hidden fixed inset-0 bg-black/50 z-30" onClick={() => setSidebarOpen(false)} />
+            )}
+          </>
         )}
 
         <div className="flex-1 flex flex-col bg-white overflow-hidden relative">
@@ -278,14 +285,16 @@ export default function PaymentPage() {
                     </ul>
                   )}
                 </div>
-                <a
-                  href="/MentorMe_Career_Report_Anonymised.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-center text-sm text-white bg-brand-orange hover:bg-brand-orange/90 font-semibold px-4 py-3 rounded-xl transition-all"
-                >
-                  Review a Sample Report Before You Buy
-                </a>
+                {!isCommerce && (
+                  <a
+                    href="/MentorMe_Career_Report_Anonymised.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-center text-sm text-white bg-brand-orange hover:bg-brand-orange/90 font-semibold px-4 py-3 rounded-xl transition-all"
+                  >
+                    Review a Sample Report Before You Buy
+                  </a>
+                )}
                 <Button
                   onClick={handlePayClick}
                   className="w-full bg-brand-blue hover:bg-brand-blue/90 text-white font-bold py-6 rounded-xl shadow-lg transition-all"

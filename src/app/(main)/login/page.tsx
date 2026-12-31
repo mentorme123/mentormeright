@@ -144,7 +144,7 @@ export default function LoginPage() {
           </button>
           <div className="flex flex-col items-center justify-center gap-2">
             <img src="/new-home-page-logo/logo%20(1).png?v=7" alt="MentorMe Logo" className="h-10 w-auto" />
-            <span className="text-xl font-black tracking-tight">MentorMe</span>
+
             <span className="text-xs font-semibold text-white/90">Sign In</span>
           </div>
         </div>

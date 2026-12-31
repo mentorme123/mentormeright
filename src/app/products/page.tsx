@@ -15,8 +15,8 @@ const PRODUCTS_CSS = `
 .products-page .nav{min-height:76px;display:flex;align-items:center;gap:28px;justify-content:flex-start}
 .products-page .brand{display:flex;align-items:center;gap:11px;min-width:0;margin-right:0;flex-shrink:0}
 .products-page .brand img{width:90px;height:auto;object-fit:contain}
-.products-page .brand-name{font-weight:800;font-size:25px;letter-spacing:-1px;line-height:1}
-.products-page .tagline{font-size:10px;white-space:nowrap}
+
+
 .products-page .navlinks{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:600;margin-left:auto}
 .products-page .navlinks a:hover,.products-page .footer a:hover,.products-page .navlinks a[aria-current="page"]{color:#ffc19b}
 .products-page .nav-dd{position:relative}

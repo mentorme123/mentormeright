@@ -116,7 +116,7 @@ export default function RegisterPage() {
       <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden">
 
         <div className="bg-brand-orange p-8 text-center text-white">
-          <h1 className="text-3xl font-black uppercase">Join MentorMe</h1>
+          <h1 className="text-3xl font-black uppercase">Create Account</h1>
           <p className="text-white/80 text-sm mt-2 font-medium">Unlock your AI-powered career roadmap</p>
         </div>
 

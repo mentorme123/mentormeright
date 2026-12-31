@@ -81,7 +81,7 @@ export function Footer() {
 
         {/* Bottom Bar */}
         <div className="border-t border-gray-200 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-          <p>Copyright © 2026 Mentor Me | Website Managed by MentorMe</p>
+          <p>Copyright © 2026 MentorMe. All rights reserved.</p>
           <div className="flex gap-4">
             <Link href="/terms" className="hover:text-gray-900">Terms of Use</Link>
             <Link href="/privacy" className="hover:text-gray-900">Privacy Policy</Link>

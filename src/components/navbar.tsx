@@ -87,7 +87,7 @@ export function Navbar() {
         <div className="w-full max-w-[1700px] mx-auto flex h-20 items-center px-3 sm:px-4 lg:px-6 xl:px-8 gap-3 xl:gap-4">
           <Link href="/" className="flex items-center gap-2 shrink-0 mr-auto">
             <div className="relative h-12 w-36 lg:h-14 lg:w-44 shrink-0 flex items-center justify-center">
-              <img src="/logo.png?v=7" alt="MentorMe Logo" className="max-w-full max-h-full object-contain" />
+              <img src="/new-home-page-logo/logo%20(1).png?v=7" alt="MentorMe Logo" className="max-w-full max-h-full object-contain" />
             </div>
           </Link>
 

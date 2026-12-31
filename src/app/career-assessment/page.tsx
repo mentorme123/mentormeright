@@ -101,7 +101,7 @@ export default function CareerAssessmentPage() {
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/" aria-label="MentorMe homepage">
-            <img src="/assets/mentorme-white.png" alt="MentorMe logo" />
+            <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe logo" />
             <span>
               <span className="brand-title">MentorMe</span>
               <span className="brand-tagline">Turning Passions into Professions</span>
@@ -218,7 +218,7 @@ export default function CareerAssessmentPage() {
         <div className="container">
           <div className="footer-content">
             <Link href="/" className="brand">
-              <img src="/assets/mentorme-white.png" alt="MentorMe" />
+              <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe" />
               <span>
                 <span className="brand-title">MentorMe</span>
                 <span className="brand-tagline">Turning Passions into Professions</span>

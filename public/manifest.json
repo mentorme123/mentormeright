@@ -22,21 +22,21 @@
       "short_name": "Assessment",
       "description": "Take the free career assessment",
       "url": "/career-assessment.html",
-      "icons": [{ "src": "/logo.png", "sizes": "96x96" }]
+      "icons": [{ "src": "/new-home-page-logo/logo%20(1).png", "sizes": "96x96" }]
     },
     {
       "name": "AI Chatbot",
       "short_name": "AI Corner",
       "description": "Chat with AI Career Counselor",
       "url": "/ai-corner",
-      "icons": [{ "src": "/logo.png", "sizes": "96x96" }]
+      "icons": [{ "src": "/new-home-page-logo/logo%20(1).png", "sizes": "96x96" }]
     },
     {
       "name": "Expert Counseling",
       "short_name": "Counselors",
       "description": "Book 1-on-1 expert sessions",
       "url": "/counsellors",
-      "icons": [{ "src": "/logo.png", "sizes": "96x96" }]
+      "icons": [{ "src": "/new-home-page-logo/logo%20(1).png", "sizes": "96x96" }]
     }
   ],
   "related_applications": [],

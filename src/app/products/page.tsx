@@ -148,7 +148,7 @@ export default function ProductsPage() {
       <header className="site-header">
         <div className="wrap nav">
           <Link className="brand" href="/" onClick={closeMenu}>
-            <img src="/assets/mentorme-white.png" alt="MentorMe white logo" />
+            <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe white logo" />
             <span>
               <span className="brand-name">MentorMe</span>
               <br />
@@ -560,7 +560,7 @@ export default function ProductsPage() {
         <div className="wrap">
           <div className="footer-inner">
             <Link className="brand" href="/">
-              <img src="/assets/mentorme-white.png" alt="MentorMe logo" />
+              <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe logo" />
               <span>
                 <span className="brand-name">MentorMe</span>
                 <br />

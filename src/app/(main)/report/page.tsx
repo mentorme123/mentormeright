@@ -61,7 +61,7 @@ function ReportContent() {
     return (
       <div className="flex-1 flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] p-4 text-center bg-background">
         <div className="relative w-48 h-16 mb-6 animate-pulse">
-          <Image src="/logo.png" alt="MentorMe" fill className="object-contain" />
+          <Image src="/new-home-page-logo/logo%20(1).png" alt="MentorMe" fill className="object-contain" />
         </div>
         <h2 className="text-2xl font-bold text-foreground">Loading Career Dashboard...</h2>
         <p className="text-muted-foreground mt-2 max-w-md">
@@ -75,7 +75,7 @@ function ReportContent() {
     return (
       <div className="flex-1 flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] p-4 text-center bg-background">
         <div className="relative w-48 h-16 mb-6">
-          <Image src="/logo.png" alt="MentorMe" fill className="object-contain" />
+          <Image src="/new-home-page-logo/logo%20(1).png" alt="MentorMe" fill className="object-contain" />
         </div>
         <h2 className="text-2xl font-bold text-foreground">User ID Required</h2>
         <p className="text-muted-foreground mt-2 max-w-md">
@@ -199,7 +199,7 @@ export default function ReportPage() {
       fallback={
         <div className="flex-1 flex flex-col items-center justify-center min-h-[calc(100vh-4rem)] p-4 text-center bg-background">
           <div className="relative w-48 h-16 mb-6 animate-pulse">
-            <Image src="/logo.png" alt="MentorMe" fill className="object-contain" />
+            <Image src="/new-home-page-logo/logo%20(1).png" alt="MentorMe" fill className="object-contain" />
           </div>
           <h2 className="text-2xl font-bold text-foreground">Loading Career Dashboard...</h2>
         </div>

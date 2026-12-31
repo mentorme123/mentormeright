@@ -5,7 +5,7 @@ const STATIC_ASSETS = [
   '/register',
   '/career-assessment.html',
   '/career-library',
-  '/logo.png',
+  '/new-home-page-logo/logo%20(1).png',
   '/manifest.json'
 ];
 

@@ -34,7 +34,7 @@ export default function AboutPage() {
       <header className="site-header">
         <div className="container nav">
           <Link className="brand" href="/" aria-label="MentorMe home">
-            <Image src="/assets/mentorme-white.png" alt="MentorMe symbol" width={43} height={44} />
+            <Image src="/new-home-page-logo/logo%20(1).png" alt="MentorMe symbol" width={43} height={44} />
             <span><strong>MentorMe</strong><small>Turning Passions into Professions</small></span>
           </Link>
           <button className="menu-btn" type="button" aria-expanded={menuOpen} aria-controls="site-nav" aria-label={menuOpen ? "Close navigation" : "Open navigation"} onClick={() => setMenuOpen((v) => !v)}>☰</button>
@@ -206,7 +206,7 @@ export default function AboutPage() {
       <footer className="footer">
         <div className="container">
           <div className="foot-inner">
-            <Link className="brand" href="/"><Image src="/assets/mentorme-white.png" alt="MentorMe logo" width={43} height={44} /><span><strong>MentorMe</strong><small>Turning Passions into Professions</small></span></Link>
+            <Link className="brand" href="/"><Image src="/new-home-page-logo/logo%20(1).png" alt="MentorMe logo" width={43} height={44} /><span><strong>MentorMe</strong><small>Turning Passions into Professions</small></span></Link>
             <nav className="foot-links" aria-label="Footer navigation"><Link href="/">Home</Link><Link href="/products">Products</Link><Link href="/about">About Us</Link><Link href="/contact">Contact</Link></nav>
           </div>
           <div className="foot-contact">Hyderabad, India &nbsp; | &nbsp; <a href="tel:+918188824440">+91 81888 24440</a> &nbsp; | &nbsp; <a href="https://www.mentormeright.com/">www.mentormeright.com</a></div>

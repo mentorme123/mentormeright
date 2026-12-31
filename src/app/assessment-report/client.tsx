@@ -174,7 +174,7 @@ const PARAM_MAX_MAP: Record<string, number> = {
         {/* Header Logo */}
         <div className="bg-[#eef2fb] px-5 py-6 flex flex-col items-center justify-center gap-1">
           <div className="relative w-24 h-16">
-            <Image src="/logo.png" alt="MentorMe" fill className="object-contain" />
+            <Image src="/new-home-page-logo/logo%20(1).png" alt="MentorMe" fill className="object-contain" />
           </div>
           <div className="text-amber-700 text-sm font-semibold tracking-wide" style={{ fontFamily: "Sora, sans-serif" }}>
             Turning Passions into Professions

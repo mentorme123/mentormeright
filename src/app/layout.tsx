@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "MentorMe",
     images: [
       {
-        url: "/logo.png",
+        url: "/new-home-page-logo/logo%20(1).png",
         width: 512,
         height: 512,
         alt: "MentorMe Logo",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "MentorMe | Career Guidance for Students in Bangalore | Psychometric Assessment & Admissions",
     description: "MentorMe provides AI-powered Career Guidance for Students in Bangalore & Hyderabad. Get Psychometric Assessments, Career Counselling after 10th & 12th, Stream Selection, College Admissions, Study Abroad & MBBS/Engineering counselling.",
-    images: ["/logo.png"],
+    images: ["/new-home-page-logo/logo%20(1).png"],
   },
   // NOTE: themeColor intentionally omitted — Next.js auto-injects the deprecated
   // apple-mobile-web-app-capable tag when set, and also duplicates our manual

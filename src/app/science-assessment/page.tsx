@@ -133,7 +133,7 @@ export default function ScienceAssessmentPage() {
       <header className="site-header">
         <div className="container navbar">
           <Link className="brand" href="/" aria-label="MentorMe home">
-            <img src="/assets/mentorme-white.png" alt="MentorMe white logo" />
+            <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe white logo" />
             <span>
               <span className="brand-name">MentorMe</span>
               <span className="brand-line">Turning Passions into Professions</span>
@@ -249,7 +249,7 @@ export default function ScienceAssessmentPage() {
         <div className="container">
           <div className="footer-top">
             <Link className="brand" href="/">
-              <img src="/assets/mentorme-white.png" alt="MentorMe logo" />
+              <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe logo" />
               <span>
                 <span className="brand-name">MentorMe</span>
                 <span className="brand-line">Turning Passions into Professions</span>

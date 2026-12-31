@@ -108,7 +108,7 @@ export default function PlacementAssessmentPage() {
       <header className="site-header">
         <div className="wrap nav">
           <Link href="/" className="brand" aria-label="MentorMe Homepage">
-            <img src="/assets/mentorme-white.png" alt="MentorMe white logo" />
+            <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe white logo" />
             <span>
               <span className="brand-title">MentorMe</span>
               <br />
@@ -216,7 +216,7 @@ export default function PlacementAssessmentPage() {
         <div className="wrap">
           <div className="footer-top">
             <Link href="/" className="brand">
-              <img src="/assets/mentorme-white.png" alt="MentorMe white logo" />
+              <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe white logo" />
               <span>
                 <span className="brand-title">MentorMe</span>
                 <br />

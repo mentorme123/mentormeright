@@ -110,9 +110,7 @@ export default function PlacementAssessmentPage() {
           <Link href="/" className="brand" aria-label="MentorMe Homepage">
             <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe white logo" />
             <span>
-              <span className="brand-title">MentorMe</span>
               <br />
-              <span className="brand-sub">Turning Passions into Professions</span>
             </span>
           </Link>
           <button className="menu" id="menu" aria-controls="nav-links" aria-expanded={menuOpen} aria-label="Toggle menu" onClick={() => setMenuOpen((v) => !v)}>☰</button>
@@ -218,10 +216,8 @@ export default function PlacementAssessmentPage() {
             <Link href="/" className="brand">
               <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe white logo" />
               <span>
-                <span className="brand-title">MentorMe</span>
                 <br />
-                <span className="brand-sub">Turning Passions into Professions</span>
-              </span>
+                </span>
             </Link>
             <nav className="footer-links" aria-label="Footer navigation">
               <Link href="/">Home</Link>

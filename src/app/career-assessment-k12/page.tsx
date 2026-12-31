@@ -165,11 +165,7 @@ export default function CareerAssessmentK12Page() {
         <div className="wrap nav">
           <Link className="brand" href="/" onClick={closeMenu} aria-label="MentorMe homepage">
             <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe logo" />
-            <span>
-              <span className="brand-name">MentorMe</span>
-              <br />
-              <span className="tagline">Turning Passions into Professions</span>
-            </span>
+
           </Link>
           <button
             className="menu-toggle"
@@ -503,11 +499,7 @@ export default function CareerAssessmentK12Page() {
           <div className="footer-inner">
             <Link className="brand" href="/" aria-label="MentorMe homepage">
               <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe logo" />
-              <span>
-                <span className="brand-name">MentorMe</span>
-                <br />
-                <span className="tagline">Turning Passions into Professions</span>
-              </span>
+
             </Link>
             <div className="footer-links">
               <Link href="/">School Students</Link>

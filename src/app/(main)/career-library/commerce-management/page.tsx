@@ -42,7 +42,6 @@ export default function CommerceManagementCareerPage() {
                 <Button className="bg-white text-brand-blue hover:bg-slate-100 font-black px-8 py-6 text-lg rounded-2xl shadow-lg transition-all">Take MentorMe Career Intelligence Assessment</Button>
               </Link>
             </div>
-            <p className="text-sm font-bold tracking-wider uppercase pt-4 text-white/80">MENTORME – TURNING PASSIONS INTO PROFESSIONS.</p>
           </div>
         </div>
       </section>

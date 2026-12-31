@@ -135,8 +135,6 @@ export default function ScienceAssessmentPage() {
           <Link className="brand" href="/" aria-label="MentorMe home">
             <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe white logo" />
             <span>
-              <span className="brand-name">MentorMe</span>
-              <span className="brand-line">Turning Passions into Professions</span>
             </span>
           </Link>
           <button className="menu-toggle" type="button" aria-controls="site-nav" aria-expanded={menuOpen} aria-label="Toggle navigation" onClick={() => setMenuOpen((v) => !v)}>☰</button>
@@ -251,9 +249,7 @@ export default function ScienceAssessmentPage() {
             <Link className="brand" href="/">
               <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe logo" />
               <span>
-                <span className="brand-name">MentorMe</span>
-                <span className="brand-line">Turning Passions into Professions</span>
-              </span>
+                </span>
             </Link>
             <nav className="footer-links" aria-label="Footer navigation">
               <Link href="/">Home</Link>

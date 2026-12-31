@@ -16,7 +16,7 @@ export function Footer() {
               />
             </Link>
             <p className="text-brand-orange font-semibold text-sm leading-snug">
-              Turning Passions into Professions
+              
             </p>
             <div className="text-xs text-gray-700 space-y-1 pt-2">
               <p><span className="font-semibold text-gray-900">Call us at:</span> +91-8142222481, +91-8188824440</p>

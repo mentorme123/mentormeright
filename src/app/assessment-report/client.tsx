@@ -177,7 +177,7 @@ const PARAM_MAX_MAP: Record<string, number> = {
             <Image src="/new-home-page-logo/logo%20(1).png" alt="MentorMe" fill className="object-contain" />
           </div>
           <div className="text-amber-700 text-sm font-semibold tracking-wide" style={{ fontFamily: "Sora, sans-serif" }}>
-            Turning Passions into Professions
+            
           </div>
         </div>
 

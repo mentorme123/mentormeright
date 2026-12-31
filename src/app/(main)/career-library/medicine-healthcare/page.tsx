@@ -235,7 +235,6 @@ function CareerContent() {
                   </Button>
                 </Link>
               </div>
-              <p className="text-sm font-bold tracking-wider uppercase pt-4 text-white/80">MENTORME – TURNING PASSIONS INTO PROFESSIONS.</p>
             </div>
           </div>
         </div>

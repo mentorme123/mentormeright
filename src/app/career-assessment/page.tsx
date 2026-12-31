@@ -103,8 +103,7 @@ export default function CareerAssessmentPage() {
           <Link className="brand" href="/" aria-label="MentorMe homepage">
             <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe logo" />
             <span>
-              <span className="brand-title">MentorMe</span>
-              <span className="brand-tagline">Turning Passions into Professions</span>
+
             </span>
           </Link>
           <button className="mobile-menu" type="button" aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="site-nav" onClick={() => setMenuOpen((v) => !v)}>☰</button>
@@ -220,9 +219,7 @@ export default function CareerAssessmentPage() {
             <Link href="/" className="brand">
               <img src="/new-home-page-logo/logo%20(1).png" alt="MentorMe" />
               <span>
-                <span className="brand-title">MentorMe</span>
-                <span className="brand-tagline">Turning Passions into Professions</span>
-              </span>
+                </span>
             </Link>
             <nav className="footer-links" aria-label="Footer navigation">
               <Link href="/">Home</Link>

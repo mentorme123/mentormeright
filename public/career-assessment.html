@@ -250,7 +250,7 @@ const CFG={ADMIN_USER:'mentorme_admin',ADMIN_PASS:'MentorMe@2025!',RZP_KEY:'rzp_
 <div class="shell"><div class="card fu">
   <div class="mm-hd">
     <img id="lg0" src="" alt="MentorMe"/>
-    <div class="mm-tagline">Turning Passions into Professions</div>
+    <div class="mm-tagline"></div>
   </div>
   <div class="hero">
      <p class="hero-sub">Take the best career assessment test in India — an online psychometric career test for students and professionals. Discover your ideal career path with our scientifically designed career guidance assessment.</p>
@@ -288,7 +288,7 @@ const CFG={ADMIN_USER:'mentorme_admin',ADMIN_PASS:'MentorMe@2025!',RZP_KEY:'rzp_
 <div class="shell"><div class="card fu">
   <div class="mm-hd" style="padding:18px 24px">
     <img id="lg1" src="" alt="MentorMe" style="height:48px"/>
-    <div class="mm-tagline">Turning Passions into Professions</div>
+    <div class="mm-tagline"></div>
   </div>
   <div class="reg-body">
     <h2 style="font-family:var(--fp);margin-bottom:4px;text-align:center">MentorMe Career Assessment</h2>
@@ -338,7 +338,7 @@ const CFG={ADMIN_USER:'mentorme_admin',ADMIN_PASS:'MentorMe@2025!',RZP_KEY:'rzp_
 <!-- SECTION INTRO -->
 <div id="pg-si" class="page">
 <div class="shell"><div class="card fu">
-  <div class="mm-hd-sm"><img id="lg2" src="" alt="MentorMe"/><div><div class="mm-tg-sm">Turning Passions into Professions</div></div><div style="margin-left:auto;font-size:11px;color:#93c5fd" id="si-prog"></div></div>
+  <div class="mm-hd-sm"><img id="lg2" src="" alt="MentorMe"/><div><div class="mm-tg-sm"></div></div><div style="margin-left:auto;font-size:11px;color:#93c5fd" id="si-prog"></div></div>
   <div class="si-body">
     <div id="si-bdg" style="margin-bottom:10px"></div>
     <div class="si-icon" id="si-ico"></div>
@@ -357,7 +357,7 @@ const CFG={ADMIN_USER:'mentorme_admin',ADMIN_PASS:'MentorMe@2025!',RZP_KEY:'rzp_
 <!-- QUESTION -->
 <div id="pg-q" class="page">
 <div class="shell"><div class="card">
-  <div class="mm-hd-sm" style="padding:7px 16px"><img id="lg3" src="" alt="MentorMe" style="height:26px"/><div><div class="mm-tg-sm">Turning Passions into Professions</div></div></div>
+  <div class="mm-hd-sm" style="padding:7px 16px"><img id="lg3" src="" alt="MentorMe" style="height:26px"/><div><div class="mm-tg-sm"></div></div></div>
   <div class="qh">
     <div class="q-dot" id="q-dot"></div>
     <span class="q-snm" id="q-snm"></span>
@@ -384,7 +384,7 @@ const CFG={ADMIN_USER:'mentorme_admin',ADMIN_PASS:'MentorMe@2025!',RZP_KEY:'rzp_
 <!-- RESULTS -->
 <div id="pg-results" class="page">
 <div class="shell"><div class="card fu">
-  <div class="mm-hd-sm"><img id="lg4" src="" alt="MentorMe"/><div><div class="mm-tg-sm">Turning Passions into Professions</div></div></div>
+  <div class="mm-hd-sm"><img id="lg4" src="" alt="MentorMe"/><div><div class="mm-tg-sm"></div></div></div>
   <div id="res-body"></div>
 </div></div></div>
 
@@ -393,7 +393,7 @@ const CFG={ADMIN_USER:'mentorme_admin',ADMIN_PASS:'MentorMe@2025!',RZP_KEY:'rzp_
 <div class="adm-wrap fu"><div class="adm-card">
   <div class="adm-hd">
     <img id="lg5" src="" alt="MentorMe"/>
-    <div class="tg">Turning Passions into Professions</div>
+    <div class="tg"></div>
     <div class="sub">Admin Portal — Restricted Access</div>
   </div>
   <div class="adm-body">
@@ -411,7 +411,7 @@ const CFG={ADMIN_USER:'mentorme_admin',ADMIN_PASS:'MentorMe@2025!',RZP_KEY:'rzp_
 <div id="pg-adm" class="page">
   <div class="adm-bar">
     <img id="lg6" src="" alt="MentorMe"/>
-    <span class="tg2">Turning Passions into Professions</span>
+    <span class="tg2"></span>
     <div class="adm-tab on" onclick="swTab('tp-ov',this)">Overview</div>
     <div class="adm-tab" onclick="swTab('tp-all',this)">All Submissions</div>
     <div class="adm-tab" onclick="swTab('tp-pend',this)">Pending Reports</div>
@@ -1647,7 +1647,7 @@ function genPDF(id){
   doc.setFillColor(...AMBER);doc.rect(0,39,W,3,'F');
   try{doc.addImage(LOGO_SRC,'PNG',14,7,28,20);}catch(e){}
   doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(18);doc.text('MentorMe',48,17);
-  doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(...AMBER);doc.text('Turning Passions into Professions',48,24);
+  doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(...AMBER);doc.text('',48,24);
   doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(147,197,253);doc.text('Career Discovery Assessment — Personal Report',48,31);
   doc.setFontSize(8);doc.setTextColor(100,116,139);doc.text(new Date().toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}),W-14,31,{align:'right'});
 
@@ -1711,7 +1711,7 @@ function genPDF(id){
 
   doc.setFillColor(...NAVY);doc.rect(0,286,W,11,'F');
   doc.setTextColor(255,255,255);doc.setFont('helvetica','italic');doc.setFontSize(8);
-  doc.text('MentorMe · Turning Passions into Professions · mentormeright.com · admin@mentormeright.in',W/2,292,{align:'center'});
+  doc.text('MentorMe ·  · mentormeright.com · admin@mentormeright.in',W/2,292,{align:'center'});
 
   doc.save('MentorMe_Report_'+(st.name||'Student').replace(/\s+/g,'_')+'_Class'+(st.cls||'X')+'.pdf');
 }

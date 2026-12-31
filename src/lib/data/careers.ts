@@ -28217,7 +28217,7 @@ export const careersData: Career[] = [
       "Professional Skills: Communication, Business understanding, Presentation skills, Curiosity, Continuous learning"
     ],
     "is_good_career": "Data Science can be an excellent career if you enjoy Mathematics, Technology, Problem-Solving and working with data. But remember: becoming a Data Scientist is not simply about learning Python. It requires a strong foundation in Mathematics + Statistics + Programming + Analytical Thinking + Domain Knowledge. Start building these skills early, explore the field through projects and understand your own interests and strengths before choosing your degree.",
-    "career_tip": "Thinking About a Career in Data Science? MentorMe's Career Guidance & Career Assessment can help students understand their interests, skills and personality and explore suitable career pathways before making important education decisions. MentorMe – Turning Passions into Professions."
+    "career_tip": "Thinking About a Career in Data Science? MentorMe's Career Guidance & Career Assessment can help students understand their interests, skills and personality and explore suitable career pathways before making important education decisions. MentorMe – ."
   },
   {
     "id": "car_emerging_blockchain_developer",

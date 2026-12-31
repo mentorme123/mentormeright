@@ -244,7 +244,6 @@ function CareerContent() {
                   </Button>
                 </Link>
               </div>
-              <p className="text-sm font-bold tracking-wider uppercase pt-4 text-white/80">MENTORME – TURNING PASSIONS INTO PROFESSIONS.</p>
             </div>
 
             <div className="bg-[#0a1628] text-white p-8 rounded-3xl shadow-xl space-y-4 text-center border border-white/10">
